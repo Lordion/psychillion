@@ -1,11 +1,77 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 import { TierBadge } from "@/components/TierBadge";
 import { formatDepth } from "@/lib/share";
-import { TIER_POINTS } from "@/lib/tiers";
+import { TIER_COLORS, TIER_LABELS, TIER_POINTS } from "@/lib/tiers";
 import type { RevealInfo } from "@/hooks/usePsychillionGame";
+import type { TierIndex } from "@/types/game";
+
+const SHORT_LABELS = ["Plankton", "Clever", "Schooler", "Rare", "Deep", "Krillion"];
+
+function TierTrack({ tier }: { tier: TierIndex }) {
+  const reduced = useReducedMotion();
+
+  return (
+    <div className="mt-4" aria-hidden>
+      <div className="flex items-end gap-1.5">
+        {TIER_LABELS.map((label, index) => {
+          const active = index === tier;
+          const color = TIER_COLORS[index] ?? "#22d3ee";
+          return (
+            <div
+              key={label}
+              className="relative flex flex-1 flex-col items-center gap-1.5"
+            >
+              {active && !reduced ? (
+                <motion.span
+                  className="absolute -top-2.5 h-1.5 w-1.5 rotate-45"
+                  style={{ backgroundColor: color }}
+                  initial={{ y: -7, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 320,
+                    damping: 18,
+                    delay: 0.2,
+                  }}
+                />
+              ) : null}
+              <motion.div
+                className="w-full rounded-full"
+                style={{
+                  backgroundColor: color,
+                  boxShadow: active ? `0 0 16px ${color}` : undefined,
+                }}
+                initial={reduced ? false : { height: 3, opacity: 0.18 }}
+                animate={{
+                  height: active ? 9 : 3,
+                  opacity: active ? 1 : 0.18,
+                }}
+                transition={{
+                  type: "spring",
+                  stiffness: 300,
+                  damping: 20,
+                  delay: index * 0.05,
+                }}
+              />
+              <motion.span
+                className="text-[8px] font-semibold uppercase tracking-[0.12em]"
+                style={{ color: active ? color : "#64748b" }}
+                initial={reduced ? false : { opacity: 0, y: 3 }}
+                animate={{ opacity: active ? 1 : 0.45, y: 0 }}
+                transition={{ delay: 0.15 + index * 0.05 }}
+              >
+                {SHORT_LABELS[index]}
+              </motion.span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 function views(value: number): string {
   if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(1)}M`;
@@ -55,7 +121,13 @@ export function TierReveal({
           ) : null}
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <TierBadge tier={tier} points={result.points} />
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ type: "spring", stiffness: 320, damping: 16 }}
+            >
+              <TierBadge tier={tier} points={result.points} />
+            </motion.div>
             <span className="tabular text-xs text-slate-400">
               #{rank} of this prompt&apos;s pool
             </span>
@@ -65,6 +137,8 @@ export function TierReveal({
               </span>
             ) : null}
           </div>
+
+          <TierTrack tier={tier} />
         </>
       ) : (
         <>

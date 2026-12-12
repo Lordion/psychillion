@@ -267,8 +267,15 @@ export function Landing() {
         </details>
 
         <footer className="mt-10 text-center text-[11px] leading-relaxed text-slate-600">
-          Data from Wikidata and Wikimedia pageviews (CC0). Not affiliated with
-          Wikimedia.
+          <p>
+            Data from Wikidata and Wikimedia pageviews (CC0). Not affiliated with
+            Wikimedia.
+          </p>
+          <p className="mt-1">
+            <Link href="/privacy" className="underline-offset-2 hover:text-slate-400 hover:underline">
+              Privacy
+            </Link>
+          </p>
         </footer>
       </main>
     </>

@@ -19,6 +19,7 @@ import {
   userAgent,
 } from "./lib/wikimedia";
 import { fnv1a32 } from "@/lib/seed";
+import { fold } from "@/lib/normalize";
 import { TIER_POINTS } from "@/lib/tiers";
 import {
   GATE,
@@ -367,12 +368,30 @@ async function main(): Promise<void> {
     `roster: ${rosterAll.length}/${cohort.length} after category filter`,
   );
 
+  const block = JSON.parse(
+    await readFile(
+      path.join(process.cwd(), "scripts/data/blocklist.json"),
+      "utf8",
+    ).catch(() => '{"names":[]}'),
+  ) as { names?: string[] };
+  const blockedNames = new Set(
+    (block.names ?? []).map((name) => fold(cleanTitle(name))),
+  );
+
+  const rosterFiltered = rosterAll.filter((entry) => {
+    const title = text.get(entry.qid)?.enwikiTitle;
+    if (title === undefined || title === null) return true;
+    return !blockedNames.has(fold(cleanTitle(title)));
+  });
+  const droppedBlocked = rosterAll.length - rosterFiltered.length;
+  console.log(`blocklist: ${droppedBlocked} removed`);
+
   const roster =
     args.mode === "curated"
-      ? [...rosterAll]
+      ? [...rosterFiltered]
           .sort((a, b) => b.sitelinks - a.sitelinks)
           .slice(0, args.limit)
-      : rosterAll;
+      : rosterFiltered;
 
   if (args.mode === "curated") {
     console.log(`curated: top ${roster.length} roster members by sitelink count`);
@@ -486,6 +505,7 @@ async function main(): Promise<void> {
       droppedNoTitle,
       droppedNoViews,
       droppedNoCategory,
+      droppedBlocked,
       cachedPageviews: pageviewCache.size,
       concepts: curated.counts.concepts,
       conceptPrompts: curated.counts.conceptPrompts,

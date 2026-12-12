@@ -19,10 +19,14 @@ body {
 
 html {
   background-color: #020812;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background-color: transparent;
+  touch-action: manipulation;
+  overscroll-behavior-y: none;
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 ::selection {

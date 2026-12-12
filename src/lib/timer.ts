@@ -9,6 +9,7 @@ export const TIMER_FLOOR = 10;
 export const RAMP_AFTER = 7;
 export const RAMP_EVERY = 5;
 export const GATE = 250;
+export const LIVES = 3;
 export const POINTS_TO_METERS = 10;
 export const MAX_DEPTH = 700 * POINTS_TO_METERS;
 

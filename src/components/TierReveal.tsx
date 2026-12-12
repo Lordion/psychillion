@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 
 import { TierBadge } from "@/components/TierBadge";
+import { formatDepth } from "@/lib/share";
 import { TIER_POINTS } from "@/lib/tiers";
 import type { RevealInfo } from "@/hooks/usePsychillionGame";
 
@@ -30,16 +31,21 @@ export function TierReveal({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.24 }}
       aria-live="polite"
-      className="mt-4 rounded-2xl border border-white/10 bg-[#0b1e36]/90 p-5 backdrop-blur"
+      className="mt-4 rounded-2xl border border-white/10 bg-[#0b1e36]/85 p-5 backdrop-blur"
     >
       {hit ? (
         <>
           <p className="text-[10px] uppercase tracking-[0.28em] text-slate-400">
-            {result.timedOut ? "Time" : "You named"}
+            You named
           </p>
           <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <h3 className="text-xl font-semibold text-slate-50">{answer.name}</h3>
-            <span className="tabular text-sm text-cyan-200">+{result.points} pts</span>
+            <span className="tabular text-sm text-cyan-200">
+              +{result.points} pts
+            </span>
+            <span className="tabular text-sm text-fuchsia-200">
+              {formatDepth(result.points * 10)} deeper
+            </span>
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -48,14 +54,14 @@ export function TierReveal({
               #{rank} of this prompt&apos;s pool
             </span>
             <span className="tabular text-xs text-slate-500">
-              {views(answer.views12m)} views · 12 mo
+              {views(answer.views12m)} views in 12 mo
             </span>
           </div>
         </>
       ) : (
         <>
           <p className="text-[10px] uppercase tracking-[0.28em] text-slate-400">
-            Time&apos;s up — 0 pts
+            Time&apos;s up: 0 points
           </p>
           <h3 className="mt-1 text-lg font-semibold text-slate-50">
             Three answers that counted
@@ -68,7 +74,7 @@ export function TierReveal({
               >
                 <span className="text-sm text-slate-200">{sample.name}</span>
                 <span className="tabular text-xs text-slate-400">
-                  {SAMPLE_POINTS[index] ?? 0} pts · {views(sample.views12m)} views
+                  {SAMPLE_POINTS[index] ?? 0} pts, {views(sample.views12m)} views
                 </span>
               </li>
             ))}

@@ -91,6 +91,8 @@ export interface RunState {
   index: number;
   /** 1-based stage number. */
   stage: number;
+  /** Bubbles left in the run. */
+  lives: number;
   /** 0-based count of answered questions in the run. */
   questionIndex: number;
   depth: number;

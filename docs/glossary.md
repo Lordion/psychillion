@@ -12,6 +12,7 @@ The project's domain language. If a term here disagrees with the code, one of th
 | **Stage** | An endless-mode dive. Clearing its gate starts the next stage. |
 | **Run** | A whole endless session: a chain of stages ending at the first failed gate. Depth accumulates across stages. |
 | **Gate** | The stage pass mark, 250 pts (= 2,500 m) out of 700. Miss it and the run ends. |
+| **Bubble** | One of three lives in an endless run. A miss bursts one; at zero the run ends, whatever the gate says. |
 | **Depth** | `points × 10 m`. The game's unit of score. A perfect dive is 7,000 m. |
 | **Tier** | One of six rarity bands (Plankton → One in a Krillion) computed per prompt from pageview rank. Carries a point value. |
 | **Rank** | An answer's position inside its prompt's pool, 1 = most viewed. Shown in the reveal. |

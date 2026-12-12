@@ -17,13 +17,12 @@ body {
   min-height: 100dvh;
 }
 
+html {
+  background-color: #020812;
+}
+
 body {
-  background-color: #040d1a;
-  background-image:
-    radial-gradient(circle at 20% -10%, rgba(34, 211, 238, 0.12), transparent 45%),
-    radial-gradient(circle at 85% 0%, rgba(244, 114, 182, 0.08), transparent 40%),
-    radial-gradient(circle at 50% 120%, rgba(99, 102, 241, 0.14), transparent 55%);
-  background-attachment: fixed;
+  background-color: transparent;
 }
 
 ::selection {
@@ -34,7 +33,91 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* --- ocean background ------------------------------------------------- */
+
+.ocean-ray {
+  height: 120vh;
+  background: linear-gradient(
+    to bottom,
+    rgba(186, 240, 255, 0.22),
+    rgba(186, 240, 255, 0) 70%
+  );
+  filter: blur(20px);
+  transform-origin: top center;
+  animation: ray-sway 11s ease-in-out infinite alternate;
+}
+
+.ocean-bubble {
+  bottom: -24px;
+  border-radius: 9999px;
+  border: 1px solid rgba(186, 240, 255, 0.4);
+  background: radial-gradient(
+    circle at 32% 30%,
+    rgba(255, 255, 255, 0.45),
+    rgba(186, 240, 255, 0.08) 62%,
+    transparent 72%
+  );
+  animation-name: bubble-rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.ocean-speck {
+  width: 2px;
+  height: 2px;
+  border-radius: 9999px;
+  background: #a5f3fc;
+  box-shadow: 0 0 8px 2px rgba(34, 211, 238, 0.55);
+  animation: speck-twinkle 4.5s ease-in-out infinite;
+}
+
+@keyframes bubble-rise {
+  0% {
+    transform: translateY(0) scale(0.85);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-112vh) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes ray-sway {
+  from {
+    translate: -14px 0;
+    opacity: 0.22;
+  }
+  to {
+    translate: 14px 0;
+    opacity: 0.6;
+  }
+}
+
+@keyframes speck-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    scale: 0.8;
+  }
+  50% {
+    opacity: 0.95;
+    scale: 1.2;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .ocean-bubble,
+  .ocean-ray,
+  .ocean-speck {
+    animation: none;
+  }
+
   *,
   *::before,
   *::after {

@@ -32,9 +32,11 @@ export function PromptCard({
   return (
     <section className="rounded-2xl border border-white/10 bg-[#0b1e36]/80 p-5 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.9)] backdrop-blur sm:p-7">
       <header className="flex items-center justify-between text-[10px] uppercase tracking-[0.28em] text-slate-400">
-        <span>
-          {endless ? `Stage ${stage} · ` : ""}
-          Prompt {index + 1}/{total}
+        <span className="flex items-center gap-2">
+          {endless ? <span>Stage {stage}</span> : null}
+          <span>
+            Prompt {index + 1}/{total}
+          </span>
         </span>
         <span
           role="timer"

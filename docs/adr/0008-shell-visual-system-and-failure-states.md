@@ -36,11 +36,16 @@ Background `#040d1a`, cards `#0b1e36`. Tier is always accompanied by its label a
 
 ### Background
 
-- Base: layered CSS radial gradients.
-- Two or three blurred, slow-drifting bioluminescent blobs on 40–60 s `motion` loops.
-- Depth rail: a fixed layer translated by `depth / 7000`, with markers at 0 m / 1,000 m / 3,000 m / 7,000 m.
-- **No canvas, no WebGL.** These are transforms and opacity; the GPU cost of a shader is not justified by two drifting blobs.
-- `prefers-reduced-motion` freezes the blobs and makes the rail jump instead of tween.
+- **Depth-zoned ocean.** Four full-viewport layers — surface, twilight, midnight, abyss — crossfade by depth: sunlit teal fades out by ~1,200 m, twilight by ~3,600 m, midnight by ~6,000 m, abyss takes over from there.
+- Light rays fade out by ~900 m, drifting bubbles by ~1,500 m, and bioluminescent specks fade in from ~1,100 m. A vignette deepens with depth.
+- The whole background drifts upward as the player descends, and **one spring drives the depth number, the gauge bar, the left rail and the background**, so a 1,000 m answer reads as a single continuous descent rather than four independent transitions.
+- Right side of the equation: no canvas, no WebGL. Gradients, opacity and transforms only.
+- `prefers-reduced-motion` freezes the bubbles, rays and specks, and makes every value change instant.
+
+### Icons
+
+- UI glyphs come from `lucide-react`, never from text symbols: `ArrowLeft` for back, `Play` for start, `Droplet` for bubbles, tier icons (`Sparkles`, `Brain`, `GraduationCap`, `Gem`, `Waves`, `Crown`) for the six tiers.
+- Emoji survive in exactly one place: the copied share grid, where they are the share format itself.
 
 ### Failure and loading states
 

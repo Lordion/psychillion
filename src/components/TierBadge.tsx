@@ -1,4 +1,5 @@
-import { TIER_EMOJI, TIER_LABELS, tierColor } from "@/lib/tiers";
+import { TierIcon } from "@/components/TierIcon";
+import { TIER_LABELS, tierColor } from "@/lib/tiers";
 import type { TierIndex } from "@/types/game";
 
 export function TierBadge({
@@ -19,7 +20,7 @@ export function TierBadge({
         boxShadow: tier >= 4 ? `0 0 18px ${color}33` : undefined,
       }}
     >
-      <span aria-hidden>{TIER_EMOJI[tier]}</span>
+      <TierIcon tier={tier} size={13} />
       {TIER_LABELS[tier]}
       {points === undefined ? null : (
         <span className="tabular opacity-80">{points} pts</span>

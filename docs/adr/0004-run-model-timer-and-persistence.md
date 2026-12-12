@@ -27,6 +27,13 @@ The PRD's 250-pt gate is 36% of the 700-pt maximum: roughly two 100-pt answers p
 7. **Persistence happens at question boundaries only** — after each reveal: run seed, question index, stage, depth, per-question outcomes. A reload restores the next unanswered question. A reload *during* a question records that question as a **miss**; this removes the "refresh to reset the clock" exploit. Mid-question state is never persisted.
 8. **Storage keys** are namespaced by pool version, matching the daily scheme in [0003](0003-pool-compilation-and-determinism.md#decision).
 
+### Bubbles
+
+- **Three bubbles per run.** Every miss (a timeout) bursts one; the third ends the run immediately, whatever the gate says. Wrong guesses never cost a bubble — they already cost time.
+- Bubbles **never refill**, not even on a stage pass. They are the run's second failure mode: the gate punishes not knowing enough, the bubbles punish not knowing fast enough.
+- `lives` is part of the persisted run, defaulted to 3 when restoring a run written before bubbles existed.
+- The daily has no bubbles: seven prompts, one pass, no lives.
+
 ## Consequences
 
 - Because the ramp is per-question and continuous, drops land mid-stage (stage 2 is four questions at 24 s, then three at 23 s). This is accepted: the alternative of one-second-per-stage is far harsher, and 10 s arrives at stage 16 instead of roughly stage 11.

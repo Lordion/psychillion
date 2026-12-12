@@ -1,10 +1,12 @@
 "use client";
 
+import { Check, Copy, House, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
+import { TierIcon } from "@/components/TierIcon";
 import { buildShareText, copyShareText, formatDepth } from "@/lib/share";
-import { MISS_EMOJI, TIER_EMOJI, TIER_LABELS } from "@/lib/tiers";
+import { MISS_EMOJI, TIER_COLORS, TIER_EMOJI, TIER_LABELS } from "@/lib/tiers";
 import type { Pool, QuestionResult } from "@/types/game";
 
 function dayNumber(date: string): number {
@@ -20,6 +22,7 @@ export function SummaryScreen({
   depth,
   stage,
   stagePassed,
+  endReason,
   practice,
   onPractice,
   onRestart,
@@ -31,6 +34,7 @@ export function SummaryScreen({
   depth: number;
   stage: number;
   stagePassed: boolean | null;
+  endReason: "gate" | "bubbles" | null;
   practice: boolean;
   onPractice: () => void;
   onRestart: () => void;
@@ -54,27 +58,41 @@ export function SummaryScreen({
     ...(typeof window === "undefined" ? {} : { url: window.location.origin }),
   });
 
+  const title =
+    mode === "daily"
+      ? "Daily dive"
+      : endReason === "bubbles"
+        ? "All bubbles burst"
+        : endReason === "gate"
+          ? "Gate missed"
+          : stagePassed === false
+            ? "Run over"
+            : "Dive complete";
+
   return (
     <div className="space-y-5">
-      <header className="rounded-2xl border border-white/10 bg-[#0b1e36]/80 p-6">
-        <p className="text-[10px] uppercase tracking-[0.28em] text-slate-400">
-          {mode === "daily" ? "Daily dive" : stagePassed === false ? "Run over" : "Dive complete"}
-          {practice ? " · practice" : ""}
-        </p>
+      <header className="rounded-2xl border border-white/10 bg-[#0b1e36]/75 p-6 backdrop-blur">
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-[10px] uppercase tracking-[0.28em] text-slate-400">
+            {title}
+          </p>
+          {practice ? (
+            <span className="rounded-full border border-white/15 px-2 py-0.5 text-[10px] uppercase tracking-widest text-slate-400">
+              Practice
+            </span>
+          ) : null}
+        </div>
         <h1 className="mt-1 text-3xl font-semibold text-slate-50">
           {formatDepth(depth)}
         </h1>
         <p className="mt-1 text-sm text-slate-400">
-          {total} pts ·{" "}
+          {total} pts
           {mode === "daily"
-            ? `${results.filter((r) => !r.timedOut).length}/7 answered`
-            : `reached stage ${stage}`}
+            ? `, ${results.filter((result) => !result.timedOut).length}/7 answered`
+            : `, reached stage ${stage}`}
         </p>
 
-        <div
-          className="mt-4 text-2xl tracking-[0.2em]"
-          aria-label="Tier grid"
-        >
+        <div className="mt-4 text-2xl tracking-[0.2em]" aria-label="Share preview">
           {glyphs.join("")}
         </div>
 
@@ -86,31 +104,39 @@ export function SummaryScreen({
                 setCopied(ok ? "ok" : "fail"),
               );
             }}
-            className="rounded-xl bg-cyan-400 px-4 py-2 text-sm font-semibold text-[#04121f] transition hover:bg-cyan-300"
+            className="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-4 py-2 text-sm font-semibold text-[#04121f] transition hover:bg-cyan-300"
           >
-            {copied === "ok" ? "Copied!" : copied === "fail" ? "Copy failed" : "Copy result"}
+            {copied === "ok" ? (
+              <Check className="h-4 w-4" aria-hidden />
+            ) : (
+              <Copy className="h-4 w-4" aria-hidden />
+            )}
+            {copied === "ok" ? "Copied" : copied === "fail" ? "Copy failed" : "Copy result"}
           </button>
           {mode === "daily" && !practice ? (
             <button
               type="button"
               onClick={onPractice}
-              className="rounded-xl border border-white/15 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/5"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/5"
             >
+              <RotateCcw className="h-4 w-4" aria-hidden />
               Practice this dive
             </button>
           ) : (
             <button
               type="button"
               onClick={onRestart}
-              className="rounded-xl border border-white/15 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/5"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/5"
             >
+              <RotateCcw className="h-4 w-4" aria-hidden />
               {mode === "daily" ? "Back to start" : "New run"}
             </button>
           )}
           <Link
             href="/"
-            className="rounded-xl border border-white/15 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/5"
+            className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/5"
           >
+            <House className="h-4 w-4" aria-hidden />
             Home
           </Link>
         </div>
@@ -128,7 +154,7 @@ export function SummaryScreen({
           return (
             <li
               key={`${result.promptId}-${index}`}
-              className="rounded-2xl border border-white/10 bg-[#0b1e36]/60 p-4"
+              className="rounded-2xl border border-white/10 bg-[#0b1e36]/55 p-4 backdrop-blur"
             >
               <div className="flex items-start justify-between gap-3">
                 <p className="text-sm font-medium text-slate-200">
@@ -144,8 +170,12 @@ export function SummaryScreen({
                   {answer === null ? "Missed" : answer.name}
                 </span>
                 {result.tier === null ? null : (
-                  <span className="text-slate-500">
-                    {TIER_EMOJI[result.tier]} {TIER_LABELS[result.tier]}
+                  <span
+                    className="inline-flex items-center gap-1"
+                    style={{ color: TIER_COLORS[result.tier] }}
+                  >
+                    <TierIcon tier={result.tier} size={12} />
+                    {TIER_LABELS[result.tier]}
                   </span>
                 )}
               </div>

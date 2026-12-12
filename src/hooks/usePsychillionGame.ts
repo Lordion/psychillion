@@ -6,7 +6,7 @@ import { buildGlobalIndex, createMatcher } from "@/lib/matching";
 import { poolSource } from "@/lib/pool";
 import { cycleDeck, dailySeed, fnv1a32, pickPrompts } from "@/lib/seed";
 import { clearRun, loadDailyRecord, loadRun, loadStats, saveDailyRecord, saveRun, saveStats, todayUTC } from "@/lib/storage";
-import { GATE, POINTS_TO_METERS, QUESTIONS_PER_DIVE, TIMER_START, ceilingFor } from "@/lib/timer";
+import { GATE, LIVES, POINTS_TO_METERS, QUESTIONS_PER_DIVE, TIMER_START, ceilingFor } from "@/lib/timer";
 import { tierOfRank } from "@/lib/tiers";
 import type {
   Answer,
@@ -48,6 +48,8 @@ export interface Game {
   practice: boolean;
   record: DiveRecord | null;
   stagePassed: boolean | null;
+  lives: number;
+  endReason: "gate" | "bubbles" | null;
   pool: Pool | null;
   start: () => void;
   startPractice: () => void;
@@ -100,6 +102,7 @@ export function usePsychillionGame(mode: GameMode): Game {
   const [practice, setPractice] = useState(false);
   const [record, setRecord] = useState<DiveRecord | null>(null);
   const [stagePassed, setStagePassed] = useState<boolean | null>(null);
+  const [endReason, setEndReason] = useState<"gate" | "bubbles" | null>(null);
 
   const startedAt = useRef(0);
   const resolved = useRef(false);
@@ -163,8 +166,9 @@ export function usePsychillionGame(mode: GameMode): Game {
               .map((id) => loaded.prompts.find((entry) => entry.id === id))
               .filter((entry): entry is Prompt => entry !== undefined);
             if (restored.length === 7) {
-              runRef.current = saved;
-              setRun(saved);
+              const restoredRun = { ...saved, lives: saved.lives ?? LIVES };
+              runRef.current = restoredRun;
+              setRun(restoredRun);
               setPrompts(restored);
               setIndex(saved.index);
               setQuestionNumber(saved.questionIndex + 1);
@@ -279,17 +283,32 @@ export function usePsychillionGame(mode: GameMode): Game {
     setReveal(null);
     setMessage(null);
 
+    const last = results[results.length - 1];
+    const missed = last?.timedOut ?? false;
+    const currentRun = mode === "endless" ? runRef.current : null;
+    const lives =
+      currentRun === null
+        ? LIVES
+        : Math.max(0, (currentRun.lives ?? LIVES) - (missed ? 1 : 0));
+
+    if (currentRun !== null && lives === 0) {
+      persistRun({ ...currentRun, lives: 0, stageResults: results });
+      setEndReason("bubbles");
+      finishRun(results);
+      return;
+    }
+
     if (index + 1 < QUESTIONS_PER_DIVE) {
       const nextIndex = index + 1;
       setIndex(nextIndex);
       setQuestionNumber((value) => value + 1);
       setRemaining(mode === "daily" ? TIMER_START : ceilingFor(questionNumber + 1));
-      const current = runRef.current;
-      if (current !== null) {
+      if (currentRun !== null) {
         persistRun({
-          ...current,
+          ...currentRun,
+          lives,
           index: nextIndex,
-          questionIndex: current.questionIndex + 1,
+          questionIndex: currentRun.questionIndex + 1,
           stageResults: results,
         });
       }
@@ -303,22 +322,22 @@ export function usePsychillionGame(mode: GameMode): Game {
       return;
     }
 
-    const current = runRef.current;
-    if (current === null) return;
+    if (currentRun === null) return;
     const points = finalResults.reduce((sum, result) => sum + result.points, 0);
     const passed = points >= GATE;
     setStagePassed(passed);
 
     if (!passed) {
-      persistRun({ ...current, stageResults: finalResults });
+      persistRun({ ...currentRun, lives, stageResults: finalResults });
+      setEndReason("gate");
       finishRun(finalResults);
       return;
     }
 
     const stats = loadStats();
     stats.dives += 1;
-    stats.bestDepth = Math.max(stats.bestDepth, current.depth + points * POINTS_TO_METERS);
-    stats.bestStage = Math.max(stats.bestStage, current.stage);
+    stats.bestDepth = Math.max(stats.bestDepth, currentRun.depth + points * POINTS_TO_METERS);
+    stats.bestStage = Math.max(stats.bestStage, currentRun.stage);
     stats.bestPromptStreak = Math.max(stats.bestPromptStreak, streakOf(finalResults));
     for (const result of finalResults) {
       if (result.tier !== null) stats.tierCounts[result.tier] += 1;
@@ -326,12 +345,12 @@ export function usePsychillionGame(mode: GameMode): Game {
     saveStats(stats);
 
     const deckIds = pool?.prompts.map((entry) => entry.id) ?? [];
-    let cursor = current.cursor + QUESTIONS_PER_DIVE;
-    let cycle = current.cycle;
-    let deck = current.deck;
+    let cursor = currentRun.cursor + QUESTIONS_PER_DIVE;
+    let cycle = currentRun.cycle;
+    let deck = currentRun.deck;
     if (cursor + QUESTIONS_PER_DIVE > deck.length) {
       cycle += 1;
-      deck = cycleDeck(deckIds, current.seed, cycle);
+      deck = cycleDeck(deckIds, currentRun.seed, cycle);
       cursor = 0;
     }
     const roundIds = pickPrompts(deck, cursor, QUESTIONS_PER_DIVE);
@@ -344,15 +363,16 @@ export function usePsychillionGame(mode: GameMode): Game {
     }
 
     persistRun({
-      ...current,
+      ...currentRun,
+      lives,
       cycle,
       deck,
       cursor,
       roundIds,
       index: 0,
-      stage: current.stage + 1,
-      questionIndex: current.questionIndex + 1,
-      depth: current.depth + points * POINTS_TO_METERS,
+      stage: currentRun.stage + 1,
+      questionIndex: currentRun.questionIndex + 1,
+      depth: currentRun.depth + points * POINTS_TO_METERS,
       stageResults: [],
     });
     setPrompts(roundPrompts);
@@ -487,6 +507,7 @@ export function usePsychillionGame(mode: GameMode): Game {
       setPractice(nextPractice);
       setRecord(null);
       setStagePassed(null);
+      setEndReason(null);
       setResults([]);
       setIndex(0);
       setQuestionNumber(1);
@@ -518,6 +539,7 @@ export function usePsychillionGame(mode: GameMode): Game {
           roundIds,
           index: 0,
           stage: 1,
+          lives: LIVES,
           questionIndex: 0,
           depth: 0,
           stageResults: [],
@@ -548,6 +570,7 @@ export function usePsychillionGame(mode: GameMode): Game {
     setReveal(null);
     setRecord(null);
     setStagePassed(null);
+    setEndReason(null);
     setPractice(false);
     setStatus("ready");
   }, []);
@@ -573,6 +596,14 @@ export function usePsychillionGame(mode: GameMode): Game {
     practice,
     record,
     stagePassed,
+    lives:
+      mode === "endless"
+        ? Math.max(
+            0,
+            (run?.lives ?? LIVES) - (reveal?.result.timedOut === true ? 1 : 0),
+          )
+        : LIVES,
+    endReason,
     pool,
     start,
     startPractice,

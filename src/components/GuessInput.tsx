@@ -66,7 +66,7 @@ export function GuessInput({
         aria-live="assertive"
         className={`mt-2 min-h-5 text-sm ${message === null ? "text-transparent" : "text-rose-300"}`}
       >
-        {message ?? "·"}
+        {message ?? "\u00A0"}
       </p>
     </form>
   );

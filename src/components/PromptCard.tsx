@@ -1,3 +1,4 @@
+import { DIFFICULTY_META } from "@/lib/difficulty";
 import type { Prompt } from "@/types/game";
 
 export function PromptCard({
@@ -28,6 +29,7 @@ export function PromptCard({
         : remaining <= 10
           ? "Ten seconds"
           : "";
+  const difficulty = DIFFICULTY_META[prompt.difficulty];
 
   return (
     <section className="rounded-2xl border border-white/10 bg-[#0b1e36]/80 p-5 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.9)] backdrop-blur sm:p-7">
@@ -36,6 +38,17 @@ export function PromptCard({
           {endless ? <span>Stage {stage}</span> : null}
           <span>
             Prompt {index + 1}/{total}
+          </span>
+          <span
+            title={difficulty.hint}
+            className="rounded-full border px-1.5 py-0.5 text-[9px] tracking-[0.16em]"
+            style={{
+              color: difficulty.color,
+              borderColor: `${difficulty.color}55`,
+              backgroundColor: `${difficulty.color}12`,
+            }}
+          >
+            {difficulty.label}
           </span>
         </span>
         <span

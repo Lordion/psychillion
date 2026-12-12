@@ -69,7 +69,7 @@ export function TierReveal({
       ) : (
         <>
           <p className="text-[10px] uppercase tracking-[0.28em] text-slate-400">
-            Time&apos;s up: 0 points
+            {result.skipped === true ? "Skipped: 0 points" : "Time's up: 0 points"}
           </p>
           <h3 className="mt-1 text-lg font-semibold text-slate-50">
             Three answers that counted

@@ -2,6 +2,7 @@ export type AnswerId = number;
 
 export type AnswerKind = "person" | "concept";
 export type AnswerOrigin = "global" | "PH";
+export type PromptDifficulty = "easy" | "medium" | "hard";
 
 export type TierIndex = 0 | 1 | 2 | 3 | 4 | 5;
 export type TierCounts = [number, number, number, number, number, number];
@@ -39,6 +40,7 @@ export interface Prompt {
   id: string;
   text: string;
   family: PromptFamily;
+  difficulty: PromptDifficulty;
   answerIds: AnswerId[];
   /** Parallel to `answerIds`. */
   points: number[];
@@ -81,6 +83,8 @@ export interface QuestionResult {
   points: number;
   tier: TierIndex | null;
   timedOut: boolean;
+  /** True when the player pressed Skip; counts as a miss. */
+  skipped?: boolean;
   msLeft: number;
 }
 

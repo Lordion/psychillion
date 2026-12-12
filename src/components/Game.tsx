@@ -188,6 +188,7 @@ export function Game({ mode }: { mode: "daily" | "endless" }) {
             {game.reveal === null ? (
               <GuessInput
                 onSubmit={game.submit}
+                onSkip={game.skip}
                 disabled={false}
                 message={game.message}
                 shake={game.shake}

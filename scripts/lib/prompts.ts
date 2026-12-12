@@ -1,5 +1,6 @@
 import demonymData from "../data/demonyms.json";
 import { fold } from "@/lib/normalize";
+import { difficultyOf } from "@/lib/difficulty";
 import { allocateTiers, pointsForPool } from "@/lib/scoring";
 import type { Answer, Prompt, PromptFamily } from "@/types/game";
 
@@ -301,10 +302,12 @@ export function buildPrompts(
       );
     });
     const points = pointsForPool(sorted.length);
+    const id = `${PREFIX[draft.kind]}:${draft.value}`;
     return {
-      id: `${PREFIX[draft.kind]}:${draft.value}`,
+      id,
       text: draft.text,
       family: FAMILY_OF[draft.kind],
+      difficulty: difficultyOf(FAMILY_OF[draft.kind], sorted.length, id),
       answerIds: sorted,
       points,
       tierCounts: allocateTiers(sorted.length),

@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 import { fold } from "@/lib/normalize";
+import { difficultyOf } from "@/lib/difficulty";
 import { allocateTiers, pointsForPool } from "@/lib/scoring";
 import { TIER_POINTS } from "@/lib/tiers";
 import type { Answer, Prompt, PromptFamily, TierCounts } from "@/types/game";
@@ -77,6 +78,7 @@ export function pageviewPrompt(
     id,
     text,
     family,
+    difficulty: difficultyOf(family, sorted.length, id),
     answerIds: sorted,
     points: pointsForPool(sorted.length),
     tierCounts: allocateTiers(sorted.length),
@@ -104,6 +106,7 @@ export function explicitPrompt(
     id,
     text,
     family,
+    difficulty: difficultyOf(family, sorted.length, id),
     answerIds: sorted.map((entry) => entry.id),
     points,
     tierCounts,

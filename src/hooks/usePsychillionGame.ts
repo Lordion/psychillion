@@ -54,6 +54,7 @@ export interface Game {
   start: () => void;
   startPractice: () => void;
   submit: (guess: string) => void;
+  skip: () => void;
   next: () => void;
   restart: () => void;
 }
@@ -76,7 +77,7 @@ function streakOf(results: readonly QuestionResult[]): number {
   let best = 0;
   let current = 0;
   for (const result of results) {
-    if (result.timedOut) {
+    if (result.timedOut || result.skipped === true) {
       current = 0;
     } else {
       current += 1;
@@ -284,7 +285,7 @@ export function usePsychillionGame(mode: GameMode): Game {
     setMessage(null);
 
     const last = results[results.length - 1];
-    const missed = last?.timedOut ?? false;
+    const missed = last?.timedOut === true || last?.skipped === true;
     const currentRun = mode === "endless" ? runRef.current : null;
     const lives =
       currentRun === null
@@ -431,6 +432,28 @@ export function usePsychillionGame(mode: GameMode): Game {
       samples: samplesFor(prompt, answerById),
     });
   }, [prompt, answerById]);
+
+  const resolveSkip = useCallback(() => {
+    if (prompt === null) return;
+    const result: QuestionResult = {
+      promptId: prompt.id,
+      answerId: null,
+      typed: "",
+      points: 0,
+      tier: null,
+      timedOut: false,
+      skipped: true,
+      msLeft: Math.round(remaining * 1000),
+    };
+    setResults((previous) => [...previous, result]);
+    setReveal({
+      result,
+      answer: null,
+      rank: null,
+      tier: null,
+      samples: samplesFor(prompt, answerById),
+    });
+  }, [prompt, remaining, answerById]);
 
   useEffect(() => {
     timeoutHandler.current = resolveTimeout;
@@ -600,7 +623,11 @@ export function usePsychillionGame(mode: GameMode): Game {
       mode === "endless"
         ? Math.max(
             0,
-            (run?.lives ?? LIVES) - (reveal?.result.timedOut === true ? 1 : 0),
+            (run?.lives ?? LIVES) -
+              (reveal?.result.timedOut === true ||
+              reveal?.result.skipped === true
+                ? 1
+                : 0),
           )
         : LIVES,
     endReason,
@@ -608,6 +635,7 @@ export function usePsychillionGame(mode: GameMode): Game {
     start,
     startPractice,
     submit,
+    skip: resolveSkip,
     next,
     restart,
   };

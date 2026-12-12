@@ -36,6 +36,7 @@ function promptOf(ids: AnswerId[]): Prompt {
     answerIds: ids,
     points: ids.map(() => 10),
     tierCounts: [1, 1, 1, 1, 1, 1],
+    difficulty: "easy",
   };
 }
 

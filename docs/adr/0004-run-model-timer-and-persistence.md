@@ -29,7 +29,7 @@ The PRD's 250-pt gate is 36% of the 700-pt maximum: roughly two 100-pt answers p
 
 ### Bubbles
 
-- **Three bubbles per run.** Every miss (a timeout) bursts one; the third ends the run immediately, whatever the gate says. Wrong guesses never cost a bubble — they already cost time.
+- **Three bubbles per run.** Every miss — a timeout or a skip — bursts one; the third ends the run immediately, whatever the gate says. Wrong guesses never cost a bubble — they already cost time.
 - Bubbles **never refill**, not even on a stage pass. They are the run's second failure mode: the gate punishes not knowing enough, the bubbles punish not knowing fast enough.
 - `lives` is part of the persisted run, defaulted to 3 when restoring a run written before bubbles existed.
 - The daily has no bubbles: seven prompts, one pass, no lives.

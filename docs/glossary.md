@@ -17,6 +17,8 @@ The project's domain language. If a term here disagrees with the code, one of th
 | **Proponent prompt** | "Name a psychologist who developed or extended X". Pool is the curated proponent list; minimum four answers. |
 | **Curated layer** | Hand-authored answers and prompts (concepts, Filipino canon) with curated points, outside the pageview pipeline. |
 | **Note** | The one-line explanation shown under an answer at the reveal and in the summary. |
+| **Difficulty** | Easy/Medium/Hard label on a prompt, derived at seed time from family and pool size. Informational, never scored. |
+| **Skip** | Abandon a live prompt for 0 points. Behaves as a miss: bursts a bubble in endless and breaks the streak. |
 | **Local set** | The Filipino psychology layer: four proponents and twelve concepts, marked `origin: "PH"`. |
 | **Depth** | `points × 10 m`. The game's unit of score. A perfect dive is 7,000 m. |
 | **Tier** | One of six rarity bands (Plankton → One in a Krillion) computed per prompt from pageview rank. Carries a point value. |

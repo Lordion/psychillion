@@ -249,6 +249,12 @@ export function Landing() {
               one. Lose all three and the dive ends.
             </p>
             <p>
+              Every prompt is labelled Easy, Medium or Hard: broad questions are
+              easy, while a named award, a specific university or a single
+              concept&apos;s proponents are hard. Stuck? Skip it — zero points,
+              and in endless it bursts a bubble.
+            </p>
+            <p>
               Prompts mix people, concepts and the Filipino psychology canon:
               Sikolohiyang Pilipino proponents and concepts such as kapwa,
               pakikiramdam and utang na loob, with curated explanations.

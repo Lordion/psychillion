@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { TierIcon } from "@/components/TierIcon";
+import { DIFFICULTY_META } from "@/lib/difficulty";
 import { buildShareText, copyShareText, formatDepth } from "@/lib/share";
 import { MISS_EMOJI, TIER_COLORS, TIER_EMOJI, TIER_LABELS } from "@/lib/tiers";
 import type { Pool, QuestionResult } from "@/types/game";
@@ -88,7 +89,7 @@ export function SummaryScreen({
         <p className="mt-1 text-sm text-slate-400">
           {total} pts
           {mode === "daily"
-            ? `, ${results.filter((result) => !result.timedOut).length}/7 answered`
+            ? `, ${results.filter((result) => !result.timedOut && result.skipped !== true).length}/7 answered`
             : `, reached stage ${stage}`}
         </p>
 
@@ -150,6 +151,7 @@ export function SummaryScreen({
           const rarestId =
             prompt === undefined ? undefined : prompt.answerIds[prompt.answerIds.length - 1];
           const rarest = rarestId === undefined ? null : (answers.get(rarestId) ?? null);
+          const difficulty = prompt === undefined ? null : DIFFICULTY_META[prompt.difficulty];
 
           return (
             <li
@@ -159,6 +161,17 @@ export function SummaryScreen({
               <div className="flex items-start justify-between gap-3">
                 <p className="text-sm font-medium text-slate-200">
                   {prompt?.text ?? result.promptId}
+                  {difficulty === null ? null : (
+                    <span
+                      className="ml-2 rounded-full border px-1.5 py-0.5 align-middle text-[9px] uppercase tracking-widest"
+                      style={{
+                        color: difficulty.color,
+                        borderColor: `${difficulty.color}55`,
+                      }}
+                    >
+                      {difficulty.label}
+                    </span>
+                  )}
                 </p>
                 <span className="tabular shrink-0 text-sm text-slate-400">
                   {result.points} pts
@@ -167,7 +180,11 @@ export function SummaryScreen({
 
               <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
                 <span className={answer === null ? "text-slate-500" : "text-cyan-200"}>
-                  {answer === null ? "Missed" : answer.name}
+                  {answer === null
+                    ? result.skipped === true
+                      ? "Skipped"
+                      : "Missed"
+                    : answer.name}
                 </span>
                 {result.tier === null ? null : (
                   <span

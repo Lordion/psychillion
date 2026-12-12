@@ -1,15 +1,18 @@
 "use client";
 
+import { SkipForward } from "lucide-react";
 import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 export function GuessInput({
   onSubmit,
+  onSkip,
   disabled,
   message,
   shake,
 }: {
   onSubmit: (guess: string) => void;
+  onSkip: () => void;
   disabled: boolean;
   message: string | null;
   shake: number;
@@ -59,6 +62,17 @@ export function GuessInput({
           className="rounded-xl bg-cyan-400 px-5 py-3 text-sm font-semibold text-[#04121f] transition hover:bg-cyan-300 disabled:opacity-40"
         >
           Guess
+        </button>
+        <button
+          type="button"
+          onClick={onSkip}
+          disabled={disabled}
+          title="Skip this prompt"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 px-3 py-3 text-sm font-semibold text-slate-300 transition hover:bg-white/5 disabled:opacity-40"
+        >
+          <SkipForward className="h-4 w-4" aria-hidden />
+          <span className="hidden sm:inline">Skip</span>
+          <span className="sr-only sm:hidden">Skip</span>
         </button>
       </motion.div>
 

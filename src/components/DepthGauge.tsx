@@ -54,7 +54,7 @@ export function DepthGauge({
         />
       </div>
 
-      <div className="mt-1 flex justify-between font-mono text-[10px] text-slate-500">
+      <div className="mt-1 flex justify-between font-mono text-[10px] text-slate-400">
         {MARKERS.map((marker) => (
           <span key={marker}>{marker.toLocaleString("en-US")} m</span>
         ))}

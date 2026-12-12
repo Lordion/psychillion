@@ -60,7 +60,7 @@ export function TierReveal({
               #{rank} of this prompt&apos;s pool
             </span>
             {answer.views12m > 0 ? (
-              <span className="tabular text-xs text-slate-500">
+              <span className="tabular text-xs text-slate-400">
                 {views(answer.views12m)} views in 12 mo
               </span>
             ) : null}

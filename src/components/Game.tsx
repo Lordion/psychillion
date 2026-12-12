@@ -58,7 +58,7 @@ export function Game({ mode }: { mode: "daily" | "endless" }) {
                     <Droplet
                       size={13}
                       className={
-                        index < game.lives ? "text-cyan-300" : "text-slate-500"
+                        index < game.lives ? "text-cyan-300" : "text-slate-400"
                       }
                       fill={index < game.lives ? "currentColor" : "none"}
                       aria-hidden
@@ -75,7 +75,7 @@ export function Game({ mode }: { mode: "daily" | "endless" }) {
             <div className="h-10 animate-pulse rounded-xl bg-white/5" />
             <div className="h-44 animate-pulse rounded-2xl bg-white/5" />
             <div className="h-12 animate-pulse rounded-xl bg-white/5" />
-            <p className="text-center text-xs text-slate-500">
+            <p className="text-center text-xs text-slate-400">
               Loading the dive data…
             </p>
           </div>
@@ -109,7 +109,7 @@ export function Game({ mode }: { mode: "daily" | "endless" }) {
             </p>
             <dl className="mt-5 grid grid-cols-3 gap-2 text-center">
               <div className="rounded-xl bg-white/[0.03] px-2 py-3">
-                <dt className="text-[10px] uppercase tracking-widest text-slate-500">
+                <dt className="text-[10px] uppercase tracking-widest text-slate-400">
                   Prompts
                 </dt>
                 <dd className="tabular mt-1 text-lg text-slate-100">
@@ -117,7 +117,7 @@ export function Game({ mode }: { mode: "daily" | "endless" }) {
                 </dd>
               </div>
               <div className="rounded-xl bg-white/[0.03] px-2 py-3">
-                <dt className="text-[10px] uppercase tracking-widest text-slate-500">
+                <dt className="text-[10px] uppercase tracking-widest text-slate-400">
                   Timer
                 </dt>
                 <dd className="tabular mt-1 text-lg text-slate-100">
@@ -127,7 +127,7 @@ export function Game({ mode }: { mode: "daily" | "endless" }) {
                 </dd>
               </div>
               <div className="rounded-xl bg-white/[0.03] px-2 py-3">
-                <dt className="text-[10px] uppercase tracking-widest text-slate-500">
+                <dt className="text-[10px] uppercase tracking-widest text-slate-400">
                   Gate
                 </dt>
                 <dd className="tabular mt-1 flex items-center justify-center gap-1 text-lg text-slate-100">

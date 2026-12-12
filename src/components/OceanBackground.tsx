@@ -249,7 +249,7 @@ export function OceanBackground({
                 }`}
               />
               {TICK_LABELS.includes(meter) ? (
-                <span className="font-mono text-[9px] text-slate-500">
+                <span className="font-mono text-[9px] text-slate-400">
                   {meter.toLocaleString("en-US")}
                 </span>
               ) : null}

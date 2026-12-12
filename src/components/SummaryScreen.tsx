@@ -180,7 +180,7 @@ export function SummaryScreen({
               </div>
 
               <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
-                <span className={answer === null ? "text-slate-500" : "text-cyan-200"}>
+                <span className={answer === null ? "text-slate-400" : "text-cyan-200"}>
                   {answer === null
                     ? result.skipped === true
                       ? "Skipped"
@@ -199,13 +199,13 @@ export function SummaryScreen({
               </div>
 
               {answer !== null && answer.note.length > 0 ? (
-                <p className="mt-1 text-xs leading-relaxed text-slate-500">
+                <p className="mt-1 text-xs leading-relaxed text-slate-400">
                   {answer.note}
                 </p>
               ) : null}
 
               {rarest === null ? null : (
-                <p className="mt-2 text-xs text-slate-500">
+                <p className="mt-2 text-xs text-slate-400">
                   Rarest answer:{" "}
                   <span className="text-slate-300">{rarest.name}</span>
                 </p>

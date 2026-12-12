@@ -116,7 +116,7 @@ export function Landing() {
               {record === null ? "Begin dive" : "See result"}
             </Link>
 
-            <p className="mt-3 text-center text-[11px] text-slate-500">
+            <p className="mt-3 text-center text-[11px] text-slate-400">
               Next dive in <span className="tabular">{countdown}</span>
             </p>
           </section>
@@ -130,7 +130,7 @@ export function Landing() {
                 ? "Stages of seven, three bubbles, and a clock that tightens."
                 : `Stage ${run.stage} in progress. ${formatDepth(run.depth)} banked.`}
             </p>
-            <dl className="mt-3 flex gap-4 text-xs text-slate-500">
+            <dl className="mt-3 flex gap-4 text-xs text-slate-400">
               <div>
                 <dt className="uppercase tracking-widest">Best stage</dt>
                 <dd className="tabular text-base text-slate-200">{stats.bestStage}</dd>
@@ -164,8 +164,8 @@ export function Landing() {
                 key={item.key}
                 className="rounded-xl border border-white/5 bg-white/[0.03] px-3 py-3 text-center"
               >
-                <Icon className="mx-auto h-3.5 w-3.5 text-slate-500" aria-hidden />
-                <p className="mt-1 text-[10px] uppercase tracking-widest text-slate-500">
+                <Icon className="mx-auto h-3.5 w-3.5 text-slate-400" aria-hidden />
+                <p className="mt-1 text-[10px] uppercase tracking-widest text-slate-400">
                   {item.label}
                 </p>
                 <p className="tabular mt-0.5 text-lg text-slate-100">
@@ -196,7 +196,7 @@ export function Landing() {
                     }}
                     title={`${label}: ${count}`}
                   />
-                  <span className="text-[9px] text-slate-600">{count}</span>
+                  <span className="text-[9px] text-slate-400">{count}</span>
                 </div>
               );
             })}
@@ -232,7 +232,7 @@ export function Landing() {
                     <TierIcon tier={tier as TierIndex} size={12} />
                   </span>
                   <span style={{ color: TIER_COLORS[tier] }}>{label}</span>
-                  <span className="tabular ml-auto text-slate-500">
+                  <span className="tabular ml-auto text-slate-400">
                     {TIER_POINTS[tier]} pts
                   </span>
                 </li>
@@ -259,14 +259,14 @@ export function Landing() {
               Sikolohiyang Pilipino proponents and concepts such as kapwa,
               pakikiramdam and utang na loob, with curated explanations.
             </p>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-400">
               Prompts are generated from Wikidata; rarity comes from Wikimedia
               pageviews. No answer is written by hand.
             </p>
           </div>
         </details>
 
-        <footer className="mt-10 text-center text-[11px] leading-relaxed text-slate-600">
+        <footer className="mt-10 text-center text-[11px] leading-relaxed text-slate-400">
           <p>
             Data from Wikidata and Wikimedia pageviews (CC0). Not affiliated with
             Wikimedia.

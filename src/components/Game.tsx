@@ -140,7 +140,11 @@ export function Game({ mode }: { mode: "daily" | "endless" }) {
                 <Droplet size={13} className="text-cyan-300" aria-hidden />
                 Three bubbles. Every miss bursts one. All three gone ends the run.
               </p>
-            ) : null}
+            ) : (
+              <p className="mt-4 text-xs text-slate-400">
+                No bubbles in the daily. A miss costs points, not a life.
+              </p>
+            )}
             <button
               type="button"
               onClick={game.start}

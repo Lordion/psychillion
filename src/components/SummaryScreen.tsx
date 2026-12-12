@@ -6,6 +6,7 @@ import { useState } from "react";
 
 import { TierIcon } from "@/components/TierIcon";
 import { DIFFICULTY_META } from "@/lib/difficulty";
+import { isMiss } from "@/lib/lives";
 import { buildShareText, copyShareText, formatDepth } from "@/lib/share";
 import { MISS_EMOJI, TIER_COLORS, TIER_EMOJI, TIER_LABELS } from "@/lib/tiers";
 import type { Pool, QuestionResult } from "@/types/game";
@@ -89,7 +90,7 @@ export function SummaryScreen({
         <p className="mt-1 text-sm text-slate-400">
           {total} pts
           {mode === "daily"
-            ? `, ${results.filter((result) => !result.timedOut && result.skipped !== true).length}/7 answered`
+            ? `, ${results.filter((result) => !isMiss(result)).length}/7 answered`
             : `, reached stage ${stage}`}
         </p>
 

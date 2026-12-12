@@ -6,6 +6,7 @@ import { buildGlobalIndex, createMatcher } from "@/lib/matching";
 import { poolSource } from "@/lib/pool";
 import { cycleDeck, dailySeed, fnv1a32, pickPrompts } from "@/lib/seed";
 import { clearRun, loadDailyRecord, loadRun, loadStats, saveDailyRecord, saveRun, saveStats, todayUTC } from "@/lib/storage";
+import { isMiss, livesAfter } from "@/lib/lives";
 import { GATE, LIVES, POINTS_TO_METERS, QUESTIONS_PER_DIVE, TIMER_START, ceilingFor } from "@/lib/timer";
 import { tierOfRank } from "@/lib/tiers";
 import type {
@@ -77,7 +78,7 @@ function streakOf(results: readonly QuestionResult[]): number {
   let best = 0;
   let current = 0;
   for (const result of results) {
-    if (result.timedOut || result.skipped === true) {
+    if (isMiss(result)) {
       current = 0;
     } else {
       current += 1;
@@ -285,12 +286,11 @@ export function usePsychillionGame(mode: GameMode): Game {
     setMessage(null);
 
     const last = results[results.length - 1];
-    const missed = last?.timedOut === true || last?.skipped === true;
     const currentRun = mode === "endless" ? runRef.current : null;
     const lives =
-      currentRun === null
-        ? LIVES
-        : Math.max(0, (currentRun.lives ?? LIVES) - (missed ? 1 : 0));
+      currentRun === null || last === undefined
+        ? (currentRun?.lives ?? LIVES)
+        : livesAfter(currentRun.lives ?? LIVES, last, mode);
 
     if (currentRun !== null && lives === 0) {
       persistRun({ ...currentRun, lives: 0, stageResults: results });
@@ -621,14 +621,9 @@ export function usePsychillionGame(mode: GameMode): Game {
     stagePassed,
     lives:
       mode === "endless"
-        ? Math.max(
-            0,
-            (run?.lives ?? LIVES) -
-              (reveal?.result.timedOut === true ||
-              reveal?.result.skipped === true
-                ? 1
-                : 0),
-          )
+        ? reveal === null
+          ? (run?.lives ?? LIVES)
+          : livesAfter(run?.lives ?? LIVES, reveal.result, "endless")
         : LIVES,
     endReason,
     pool,

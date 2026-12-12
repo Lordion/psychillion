@@ -29,7 +29,7 @@ Three prompt shapes come from it:
 |---|---|---|
 | All concepts | `Name a well-known psychology concept` | 12 |
 | School | `Name a concept from psychoanalysis` | 5 |
-| Proponents | `Name a psychologist who developed or extended Attachment theory` | 4 |
+| Proponents | `Name a psychologist who developed or extended Attachment theory` | 3 |
 
 "Developed or extended" is deliberate: the pool includes the originator and the people who carried the idea further, which is what the student needs to know.
 

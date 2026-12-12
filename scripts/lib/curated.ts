@@ -250,7 +250,9 @@ export async function buildCuratedLayer(input: {
       if (!ids.includes(id)) ids.push(id);
     }
 
-    if (ids.length < 4) continue;
+    // A proponent set is naturally small; three canonical names is enough to
+    // ask "who developed or extended this?" without padding.
+    if (ids.length < 3) continue;
     prompts.push(
       pageviewPrompt(
         `proponents:${slug(concept.label)}`,

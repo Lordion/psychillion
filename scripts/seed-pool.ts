@@ -242,7 +242,8 @@ function validate(pool: Pool, mode: CliMode): string[] {
       prompt.family === "concept" ||
       prompt.family === "proponents" ||
       prompt.family === "local";
-    const minimum = curatedPrompt ? 4 : 12;
+    const minimum =
+      prompt.family === "proponents" ? 3 : curatedPrompt ? 4 : 12;
     if (prompt.answerIds.length < minimum) {
       errors.push(`prompt "${prompt.text}" has ${prompt.answerIds.length} answers`);
     }

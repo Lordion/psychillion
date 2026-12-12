@@ -55,7 +55,7 @@ function qidTie(qid: string): number {
   return Number.isFinite(value) ? value : 0;
 }
 
-function pageviewPrompt(
+export function pageviewPrompt(
   id: string,
   text: string,
   family: PromptFamily,
@@ -83,7 +83,7 @@ function pageviewPrompt(
   };
 }
 
-function explicitPrompt(
+export function explicitPrompt(
   id: string,
   text: string,
   family: PromptFamily,

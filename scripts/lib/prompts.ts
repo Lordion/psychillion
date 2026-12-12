@@ -307,7 +307,7 @@ export function buildPrompts(
       id,
       text: draft.text,
       family: FAMILY_OF[draft.kind],
-      difficulty: difficultyOf(FAMILY_OF[draft.kind], sorted.length, id),
+      difficulty: difficultyOf(FAMILY_OF[draft.kind], id),
       answerIds: sorted,
       points,
       tierCounts: allocateTiers(sorted.length),

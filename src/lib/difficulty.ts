@@ -1,40 +1,39 @@
 import type { PromptDifficulty, PromptFamily } from "@/types/game";
 
 /**
- * Informational label, not a scoring input. Broad/generic prompts are easy;
- * a named award or a specific university is hard. Derived from the family and
- * the size of the answer pool, and stored on the prompt at seed time so the
- * client never has to guess.
+ * Informational label and the input to the dive-composition quotas.
+ *
+ * - easy: generic — nationality, birth century, the broad "name a concept".
+ * - medium: educational — a school of thought, a field, a concept family.
+ * - hard: specific — a named award, a named university, one concept's proponents.
+ *
+ * Derived from the family (and, for concept prompts, the id) at seed time and
+ * stored on the prompt, so the client never has to guess.
  */
 export function difficultyOf(
   family: PromptFamily,
-  answers: number,
   id = "",
 ): PromptDifficulty {
   switch (family) {
-    case "award":
-      return "hard";
+    case "nationality":
     case "century":
       return "easy";
-    case "proponents":
-      return "hard";
+    case "field":
+      return "medium";
+    case "concept":
+      return id === "concept:all" ? "easy" : "medium";
     case "local":
       return id === "local:concepts" ? "easy" : "medium";
-    case "concept":
-      if (id === "concept:all") return "easy";
-      return answers >= 8 ? "medium" : "hard";
     case "institution":
-      return answers >= 50 ? "medium" : "hard";
-    case "field":
-      return answers >= 40 ? "easy" : answers >= 15 ? "medium" : "hard";
-    case "nationality":
-      return answers >= 80 ? "easy" : answers >= 25 ? "medium" : "hard";
+    case "award":
+    case "proponents":
+      return "hard";
   }
   return "medium";
 }
 
 export const DIFFICULTY_META = {
-  easy: { label: "Easy", hint: "Broad prompt", color: "#34d399" },
-  medium: { label: "Medium", hint: "Narrower prompt", color: "#fbbf24" },
+  easy: { label: "Easy", hint: "Broad, generic prompt", color: "#34d399" },
+  medium: { label: "Medium", hint: "School, field or concept", color: "#fbbf24" },
   hard: { label: "Hard", hint: "Specific award, institution or proponent", color: "#fb7185" },
 } as const;

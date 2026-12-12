@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { buildGlobalIndex, createMatcher } from "@/lib/matching";
 import { poolSource } from "@/lib/pool";
 import { dailySeed, fnv1a32 } from "@/lib/seed";
-import { drawDive, hardCountForStage } from "@/lib/draw";
+import { drawDive, DIVE_QUOTA } from "@/lib/draw";
 import { clearRun, loadDailyRecord, loadRun, loadStats, saveDailyRecord, saveRun, saveStats, todayUTC } from "@/lib/storage";
 import { isMiss, livesAfter } from "@/lib/lives";
 import { GATE, LIVES, POINTS_TO_METERS, QUESTIONS_PER_DIVE, TIMER_START, ceilingFor } from "@/lib/timer";
@@ -346,12 +346,10 @@ export function usePsychillionGame(mode: GameMode): Game {
 
     const nextStage = currentRun.stage + 1;
     const stageSeed = fnv1a32(`${currentRun.seed}:stage:${nextStage}`);
-    const round = drawDive(
-      pool?.prompts ?? [],
-      stageSeed,
-      hardCountForStage(currentRun.seed, nextStage),
-      new Set(currentRun.used),
-    );
+    const round = drawDive(pool?.prompts ?? [], stageSeed, {
+      ...DIVE_QUOTA,
+      exclude: new Set(currentRun.used),
+    });
     if (round.length < QUESTIONS_PER_DIVE) {
       finishRun(finalResults);
       return;
@@ -532,7 +530,7 @@ export function usePsychillionGame(mode: GameMode): Game {
 
       if (mode === "daily") {
         const seed = dailySeed(dateRef.current, pool.poolVersion);
-        setPrompts(drawDive(pool.prompts, seed, 1));
+        setPrompts(drawDive(pool.prompts, seed, DIVE_QUOTA));
       } else {
         const seed = fnv1a32(
           typeof crypto !== "undefined" && "randomUUID" in crypto
@@ -542,7 +540,7 @@ export function usePsychillionGame(mode: GameMode): Game {
         const round = drawDive(
           pool.prompts,
           fnv1a32(`${seed}:stage:1`),
-          hardCountForStage(seed, 1),
+          DIVE_QUOTA,
         );
         const roundIds = round.map((entry) => entry.id);
         const initial: RunState = {

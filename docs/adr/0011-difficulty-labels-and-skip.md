@@ -15,35 +15,32 @@ Two classroom problems the game had:
 
 ### Difficulty labels
 
-Every prompt carries `difficulty: "easy" | "medium" | "hard"`, derived **at seed time** from the family and the answer-pool size, and stored on the prompt:
+Every prompt carries `difficulty: "easy" | "medium" | "hard"`, derived **at seed time** from the family (and, for concept prompts, the id), and stored on the prompt:
 
-| Signal | Label |
-|---|---|
-| Award prompt | hard |
-| Birth-century prompt | easy |
-| Nationality, ≥ 80 answers | easy |
-| Nationality, 25–79 | medium |
-| Nationality, < 25 | hard |
-| Institution, ≥ 50 | medium |
-| Institution, < 50 | hard |
-| Field, ≥ 40 | easy |
-| Field, 15–39 | medium |
-| Concept (all) | easy |
-| Concept (school) | medium |
-| Proponents | hard |
-| Filipino concepts | easy |
-| Filipino proponents | medium |
+| Family | Label | Why |
+|---|---|---|
+| Nationality | easy | generic |
+| Birth century | easy | generic |
+| Concept (all) | easy | broad |
+| Filipino concepts | easy | taught in class |
+| Field | medium | a school or field of study |
+| Concept (school) | medium | a school's concepts |
+| Filipino proponents | medium | specific, but local canon |
+| Institution | hard | a named university |
+| Award | hard | a named award |
+| Proponents | hard | specific names |
 
-The label is **informational**: it does not change points, pools or matching. It is shown as a coloured badge next to the prompt counter, with a tooltip ("Broad prompt" / "Specific award, institution or proponent"), and repeated in the summary.
+The label is **informational and structural**: it does not change points or matching, but it is the input to the dive-composition quotas below. It is shown as a coloured badge next to the prompt counter, with a tooltip ("Broad prompt" / "Specific award, institution or proponent"), and repeated in the summary.
 
 Deriving it at seed time (rather than in the client) means the label is stable for a pool version and testable without a browser.
 
 ### Dive composition
 
-- **Daily: exactly one hard prompt per dive**, guaranteed by construction whenever the pool contains one.
-- **Endless: a seeded coin flip per stage.** `hardCountForStage(runSeed, stage)` yields 1 with probability 0.5 and 0 otherwise, so half the stages are hard-free. The design ceiling is two hard prompts per stage; the current policy never asks for more than one.
-- Everything else is drawn from the easy/medium pool. Prompts do not repeat within a run (`RunState.used`); if the remaining pool cannot fill a dive, the exclusion is dropped rather than failing the run.
-- The draw lives in `src/lib/draw.ts` and is unit-tested: exact quota, determinism, exclusion, and the cap.
+- **Every dive is two medium prompts plus five easy ones**, daily and endless alike. Medium is the educational band — a school of thought, a field, a concept family; easy is the generic band — nationality, birth century, the broad concept prompt.
+- **No hard prompts in normal play.** Awards, named universities and single-concept proponent prompts stay in the pool with their labels, but the default quota never draws them. This supersedes the earlier "one hard in the daily / 50 % per endless stage" rule, which was producing exactly the obscure-institution trivia the composition is meant to avoid.
+- The quota is one constant, `DIVE_QUOTA = { hard: 0, medium: 2 }` in `src/lib/draw.ts`; raising it is a one-line change if a "hard mode" is ever wanted.
+- Prompts do not repeat within a run (`RunState.used`); if the remaining pool cannot fill a dive, the exclusion is dropped rather than failing the run.
+- The draw is unit-tested: 2 medium + 5 easy, determinism, exclusion, and explicit quota handling.
 
 ### Skip
 

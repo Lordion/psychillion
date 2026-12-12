@@ -1,53 +1,70 @@
-import { fnv1a32, mulberry32, shuffle } from "@/lib/seed";
+import { mulberry32, shuffle } from "@/lib/seed";
 import { QUESTIONS_PER_DIVE } from "@/lib/timer";
 import type { Prompt } from "@/types/game";
 
 /**
- * Endless stages flip a seeded coin: half include one hard prompt, half include
- * none. The cap is one per stage (the design ceiling is two).
+ * The dive is deliberately educational: two medium prompts (a school, field or
+ * concept family) and the rest easy generic ones. Hard prompts — named awards,
+ * institutions, single-concept proponents — stay in the pool but are not part
+ * of the normal composition.
  */
-export function hardCountForStage(seed: number, stage: number): 0 | 1 {
-  const random = mulberry32(fnv1a32(`${seed}:stage:${stage}`));
-  return random() < 0.5 ? 1 : 0;
+export const DIVE_QUOTA = { hard: 0, medium: 2 } as const;
+
+export interface DiveQuota {
+  hard?: number;
+  medium?: number;
+  exclude?: ReadonlySet<string>;
+  size?: number;
 }
 
 /**
- * Draw a dive of `size` prompts with an exact hard-prompt quota.
+ * Draw a dive with exact quotas for hard and medium prompts.
  *
- * - `hardCount` is honoured exactly when enough hard prompts exist.
- * - `exclude` keeps prompts from repeating inside a run; if the remaining pool
- *   is too small for a full dive, the exclusion is dropped rather than failing.
- * - Deterministic for a given seed, so a daily is identical on every device.
+ * The remaining slots are filled with *easy* generic prompts first — that is
+ * the "less trivia, more educational" rule: two medium prompts are guaranteed,
+ * hard prompts are budgeted, and everything else stays broad.
+ *
+ * Deterministic for a given seed, so a daily is identical on every device. If
+ * `exclude` leaves too small a pool for a full dive, the exclusion is dropped
+ * rather than failing the run.
  */
 export function drawDive(
   prompts: readonly Prompt[],
   seed: number,
-  hardCount: number,
-  exclude: ReadonlySet<string> = new Set(),
-  size: number = QUESTIONS_PER_DIVE,
+  quota: DiveQuota = {},
 ): Prompt[] {
+  const size = quota.size ?? QUESTIONS_PER_DIVE;
   if (prompts.length === 0) return [];
+  if (prompts.length <= size) return [...prompts];
 
-  if (prompts.length <= size) {
-    return [...prompts];
-  }
-
+  const exclude = quota.exclude ?? new Set<string>();
   const random = mulberry32(seed);
   const shuffled = shuffle(prompts, random);
   const usable = shuffled.filter((prompt) => !exclude.has(prompt.id));
 
   if (usable.length < size) {
-    return drawDive(prompts, seed, hardCount, new Set(), size);
+    return drawDive(prompts, seed, { ...quota, exclude: new Set() });
   }
 
   const hard = usable.filter((prompt) => prompt.difficulty === "hard");
-  const rest = usable.filter((prompt) => prompt.difficulty !== "hard");
-  const quota = Math.min(Math.max(0, hardCount), hard.length);
+  const medium = usable.filter((prompt) => prompt.difficulty === "medium");
+  const easy = usable.filter((prompt) => prompt.difficulty === "easy");
 
-  const picked: Prompt[] = hard.slice(0, quota);
-  for (const prompt of rest) {
+  const hardQuota = Math.min(Math.max(0, quota.hard ?? 0), hard.length);
+  const mediumQuota = Math.min(Math.max(0, quota.medium ?? 0), medium.length);
+
+  const picked: Prompt[] = [
+    ...hard.slice(0, hardQuota),
+    ...medium.slice(0, mediumQuota),
+  ];
+
+  for (const prompt of easy) {
     if (picked.length >= size) break;
     picked.push(prompt);
+  }
+  for (const prompt of medium) {
+    if (picked.length >= size) break;
+    if (!picked.includes(prompt)) picked.push(prompt);
   }
   for (const prompt of hard) {
     if (picked.length >= size) break;

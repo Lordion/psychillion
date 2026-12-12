@@ -3,35 +3,25 @@ import { describe, expect, it } from "vitest";
 import { difficultyOf } from "@/lib/difficulty";
 
 describe("difficultyOf", () => {
-  it("treats awards and specific institutions as hard", () => {
-    expect(difficultyOf("award", 40)).toBe("hard");
-    expect(difficultyOf("institution", 34)).toBe("hard");
+  it("treats awards, universities and proponents as hard", () => {
+    expect(difficultyOf("award")).toBe("hard");
+    expect(difficultyOf("institution")).toBe("hard");
+    expect(difficultyOf("proponents")).toBe("hard");
   });
 
-  it("treats a large institution pool as medium", () => {
-    expect(difficultyOf("institution", 60)).toBe("medium");
+  it("treats schools, fields and concept families as medium", () => {
+    expect(difficultyOf("field")).toBe("medium");
+    expect(difficultyOf("concept", "concept:school:psychoanalysis")).toBe("medium");
   });
 
-  it("scales nationality by pool size", () => {
-    expect(difficultyOf("nationality", 216)).toBe("easy");
-    expect(difficultyOf("nationality", 36)).toBe("medium");
-    expect(difficultyOf("nationality", 20)).toBe("hard");
+  it("treats nationality, century and the broad concept prompt as easy", () => {
+    expect(difficultyOf("nationality")).toBe("easy");
+    expect(difficultyOf("century")).toBe("easy");
+    expect(difficultyOf("concept", "concept:all")).toBe("easy");
   });
 
-  it("keeps birth-century prompts generic", () => {
-    expect(difficultyOf("century", 257)).toBe("easy");
-  });
-
-  it("marks proponent prompts hard", () => {
-    expect(difficultyOf("proponents", 7)).toBe("hard");
-  });
-
-  it("separates the concept families", () => {
-    expect(difficultyOf("concept", 48, "concept:all")).toBe("easy");
-    expect(difficultyOf("concept", 8, "concept:school:psychoanalysis")).toBe(
-      "medium",
-    );
-    expect(difficultyOf("local", 12, "local:concepts")).toBe("easy");
-    expect(difficultyOf("local", 4, "local:proponents")).toBe("medium");
+  it("separates the Filipino layer", () => {
+    expect(difficultyOf("local", "local:concepts")).toBe("easy");
+    expect(difficultyOf("local", "local:proponents")).toBe("medium");
   });
 });

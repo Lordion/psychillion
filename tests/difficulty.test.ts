@@ -3,10 +3,15 @@ import { describe, expect, it } from "vitest";
 import { difficultyOf } from "@/lib/difficulty";
 
 describe("difficultyOf", () => {
-  it("treats awards, universities and proponents as hard", () => {
-    expect(difficultyOf("award")).toBe("hard");
+  it("treats nationality and universities as hard", () => {
+    expect(difficultyOf("nationality")).toBe("hard");
     expect(difficultyOf("institution")).toBe("hard");
+    expect(difficultyOf("award")).toBe("hard");
     expect(difficultyOf("proponents")).toBe("hard");
+  });
+
+  it("treats contributions as the easy educational prompt", () => {
+    expect(difficultyOf("contribution")).toBe("easy");
   });
 
   it("treats schools, fields and concept families as medium", () => {
@@ -14,8 +19,7 @@ describe("difficultyOf", () => {
     expect(difficultyOf("concept", "concept:school:psychoanalysis")).toBe("medium");
   });
 
-  it("treats nationality, century and the broad concept prompt as easy", () => {
-    expect(difficultyOf("nationality")).toBe("easy");
+  it("keeps century and the broad concept prompt easy", () => {
     expect(difficultyOf("century")).toBe("easy");
     expect(difficultyOf("concept", "concept:all")).toBe("easy");
   });

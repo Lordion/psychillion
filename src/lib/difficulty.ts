@@ -15,8 +15,8 @@ export function difficultyOf(
   id = "",
 ): PromptDifficulty {
   switch (family) {
-    case "nationality":
     case "century":
+    case "contribution":
       return "easy";
     case "field":
       return "medium";
@@ -24,6 +24,7 @@ export function difficultyOf(
       return id === "concept:all" ? "easy" : "medium";
     case "local":
       return id === "local:concepts" ? "easy" : "medium";
+    case "nationality":
     case "institution":
     case "award":
     case "proponents":

@@ -33,6 +33,7 @@ export type PromptFamily =
   | "award"
   | "century"
   | "concept"
+  | "contribution"
   | "proponents"
   | "local";
 

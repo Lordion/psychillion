@@ -119,6 +119,7 @@ export interface CuratedResult {
   counts: {
     concepts: number;
     conceptPrompts: number;
+    contributionPrompts: number;
     proponentPrompts: number;
     localAnswers: number;
     localPrompts: number;
@@ -265,6 +266,40 @@ export async function buildCuratedLayer(input: {
     proponentPrompts += 1;
   }
 
+  // --- person -> contributions --------------------------------------------
+  // Invert the concept graph: a person's contribution prompt accepts any
+  // concept they developed or extended. This is the easy, educational band.
+  const personConcepts = new Map<number, number[]>();
+
+  for (const concept of concepts) {
+    const conceptId = conceptIds.get(concept.label);
+    if (conceptId === undefined) continue;
+    for (const name of concept.proponents) {
+      const personId = peopleIndex.get(fold(name));
+      if (personId === undefined) continue;
+      const list = personConcepts.get(personId);
+      if (list === undefined) personConcepts.set(personId, [conceptId]);
+      else if (!list.includes(conceptId)) list.push(conceptId);
+    }
+  }
+
+  let contributionPrompts = 0;
+  for (const [personId, ids] of personConcepts) {
+    if (ids.length < 2) continue;
+    const person = byId.get(personId);
+    if (person === undefined) continue;
+    prompts.push(
+      pageviewPrompt(
+        `contribution:${slug(person.name)}`,
+        `Name a contribution of ${person.name} to psychology`,
+        "contribution",
+        ids,
+        byId,
+      ),
+    );
+    contributionPrompts += 1;
+  }
+
   // --- Filipino psychology layer ------------------------------------------
   const localIds = new Map<string, number>();
   const localPoints = new Map<string, number>();
@@ -315,6 +350,7 @@ export async function buildCuratedLayer(input: {
     counts: {
       concepts: conceptIds.size,
       conceptPrompts,
+      contributionPrompts,
       proponentPrompts,
       localAnswers: localIds.size,
       localPrompts,

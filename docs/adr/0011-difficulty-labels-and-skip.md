@@ -19,13 +19,14 @@ Every prompt carries `difficulty: "easy" | "medium" | "hard"`, derived **at seed
 
 | Family | Label | Why |
 |---|---|---|
-| Nationality | easy | generic |
+| Contribution | easy | "Name a contribution of Sigmund Freud" — the educational default |
 | Birth century | easy | generic |
 | Concept (all) | easy | broad |
 | Filipino concepts | easy | taught in class |
 | Field | medium | a school or field of study |
 | Concept (school) | medium | a school's concepts |
 | Filipino proponents | medium | specific, but local canon |
+| Nationality | hard | generic geography; kept for hard mode only |
 | Institution | hard | a named university |
 | Award | hard | a named award |
 | Proponents | hard | specific names |
@@ -36,8 +37,9 @@ Deriving it at seed time (rather than in the client) means the label is stable f
 
 ### Dive composition
 
-- **Every dive is two medium prompts plus five easy ones**, daily and endless alike. Medium is the educational band — a school of thought, a field, a concept family; easy is the generic band — nationality, birth century, the broad concept prompt.
-- **No hard prompts in normal play.** Awards, named universities and single-concept proponent prompts stay in the pool with their labels, but the default quota never draws them. This supersedes the earlier "one hard in the daily / 50 % per endless stage" rule, which was producing exactly the obscure-institution trivia the composition is meant to avoid.
+- **Every dive is two medium prompts plus five easy ones**, daily and endless alike. Medium is the educational band — a school of thought, a field, a concept family; easy is the contribution band — a person and the concepts they built — plus the birth-century and broad-concept prompts.
+- **Contribution prompts** ("Name a contribution of Sigmund Freud to psychology") accept any concept that person developed or extended, so the answer is knowledge rather than name recall.
+- **No hard prompts in normal play.** Nationality, awards, named universities and single-concept proponent prompts stay in the pool with their labels, but the default quota never draws them. This supersedes the earlier "one hard in the daily / 50 % per endless stage" rule, which was producing exactly the obscure-institution trivia the composition is meant to avoid.
 - The quota is one constant, `DIVE_QUOTA = { hard: 0, medium: 2 }` in `src/lib/draw.ts`; raising it is a one-line change if a "hard mode" is ever wanted.
 - Prompts do not repeat within a run (`RunState.used`); if the remaining pool cannot fill a dive, the exclusion is dropped rather than failing the run.
 - The draw is unit-tested: 2 medium + 5 easy, determinism, exclusion, and explicit quota handling.

@@ -376,6 +376,22 @@
     "proponents": ["James Flynn"]
   },
   {
+    "label": "Unconscious mind",
+    "wikipedia": "Unconscious_mind",
+    "school": "Psychoanalysis",
+    "note": "Mental processes outside awareness that still shape thought and behaviour.",
+    "aliases": ["the unconscious", "unconscious"],
+    "proponents": ["Sigmund Freud", "Carl Jung", "Jacques Lacan"]
+  },
+  {
+    "label": "Reinforcement",
+    "wikipedia": "Reinforcement",
+    "school": "Learning",
+    "note": "A consequence that increases the likelihood of a behaviour.",
+    "aliases": ["reinforcer", "reinforcers"],
+    "proponents": ["B. F. Skinner", "Edward Thorndike"]
+  },
+  {
     "label": "Cognitive behavioral therapy",
     "wikipedia": "Cognitive_behavioral_therapy",
     "school": "Clinical psychology",

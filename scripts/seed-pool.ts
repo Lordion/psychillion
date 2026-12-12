@@ -242,9 +242,16 @@ function validate(pool: Pool, mode: CliMode): string[] {
     const curatedPrompt =
       prompt.family === "concept" ||
       prompt.family === "proponents" ||
+      prompt.family === "contribution" ||
       prompt.family === "local";
     const minimum =
-      prompt.family === "proponents" ? 3 : curatedPrompt ? 4 : 12;
+      prompt.family === "proponents"
+        ? 3
+        : prompt.family === "contribution"
+          ? 2
+          : curatedPrompt
+            ? 4
+            : 12;
     if (prompt.answerIds.length < minimum) {
       errors.push(`prompt "${prompt.text}" has ${prompt.answerIds.length} answers`);
     }
@@ -486,6 +493,7 @@ async function main(): Promise<void> {
   const allPrompts = [...generatedPrompts, ...curated.prompts];
   console.log(
     `curated: ${curated.counts.concepts} concepts, ${curated.counts.conceptPrompts} concept prompts, ` +
+      `${curated.counts.contributionPrompts} contribution prompts, ` +
       `${curated.counts.proponentPrompts} proponent prompts, ${curated.counts.localAnswers} PH answers, ` +
       `${curated.counts.localPrompts} PH prompts (${curated.counts.droppedConcepts} concepts dropped, ` +
       `${curated.counts.unmatchedProponents} proponents not in roster)`,
@@ -509,6 +517,7 @@ async function main(): Promise<void> {
       cachedPageviews: pageviewCache.size,
       concepts: curated.counts.concepts,
       conceptPrompts: curated.counts.conceptPrompts,
+      contributionPrompts: curated.counts.contributionPrompts,
       proponentPrompts: curated.counts.proponentPrompts,
       localAnswers: curated.counts.localAnswers,
       localPrompts: curated.counts.localPrompts,

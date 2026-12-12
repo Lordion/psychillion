@@ -1,0 +1,386 @@
+[
+  {
+    "label": "Classical conditioning",
+    "wikipedia": "Classical_conditioning",
+    "school": "Learning",
+    "note": "Learning in which a neutral stimulus comes to elicit a response after being paired with an unconditioned stimulus.",
+    "aliases": ["Pavlovian conditioning"],
+    "proponents": ["Ivan Pavlov", "John B. Watson", "Robert Rescorla", "Allan R. Wagner"]
+  },
+  {
+    "label": "Operant conditioning",
+    "wikipedia": "Operant_conditioning",
+    "school": "Learning",
+    "note": "Learning in which behaviour is shaped by reinforcement and punishment.",
+    "aliases": ["instrumental conditioning"],
+    "proponents": ["B. F. Skinner", "Edward Thorndike", "Charles Ferster"]
+  },
+  {
+    "label": "Behaviorism",
+    "wikipedia": "Behaviorism",
+    "school": "Learning",
+    "note": "The view that psychology should study observable behaviour rather than introspection.",
+    "aliases": ["behaviourism"],
+    "proponents": ["John B. Watson", "B. F. Skinner", "Edward Thorndike", "Clark L. Hull", "Edward C. Tolman"]
+  },
+  {
+    "label": "Social learning theory",
+    "wikipedia": "Social_learning_theory",
+    "school": "Learning",
+    "note": "Learning by observing models and the consequences they receive.",
+    "aliases": ["observational learning"],
+    "proponents": ["Albert Bandura", "Richard Walters", "Julian Rotter", "Walter Mischel"]
+  },
+  {
+    "label": "Learned helplessness",
+    "wikipedia": "Learned_helplessness",
+    "school": "Learning",
+    "note": "Passivity that follows repeated exposure to uncontrollable aversive events.",
+    "aliases": [],
+    "proponents": ["Martin Seligman", "Steven Maier", "Bruce Overmier"]
+  },
+  {
+    "label": "Psychoanalysis",
+    "wikipedia": "Psychoanalysis",
+    "school": "Psychoanalysis",
+    "note": "Freud's theory and therapy of unconscious conflict, drives and early experience.",
+    "aliases": [],
+    "proponents": ["Sigmund Freud", "Carl Jung", "Alfred Adler", "Melanie Klein", "Karen Horney", "Erich Fromm", "Jacques Lacan"]
+  },
+  {
+    "label": "Id, ego and superego",
+    "wikipedia": "Id,_ego_and_superego",
+    "school": "Psychoanalysis",
+    "note": "Freud's three-part model of the mind: instinct, reality and internalised morality.",
+    "aliases": ["id ego superego", "id ego and superego", "the id"],
+    "proponents": ["Sigmund Freud", "Anna Freud", "Heinz Hartmann"]
+  },
+  {
+    "label": "Oedipus complex",
+    "wikipedia": "Oedipus_complex",
+    "school": "Psychoanalysis",
+    "note": "Freud's account of a child's rivalrous attachment to the opposite-sex parent.",
+    "aliases": [],
+    "proponents": ["Sigmund Freud", "Melanie Klein", "Jacques Lacan"]
+  },
+  {
+    "label": "Defence mechanism",
+    "wikipedia": "Defence_mechanism",
+    "school": "Psychoanalysis",
+    "note": "Unconscious strategies that reduce anxiety by distorting reality.",
+    "aliases": ["defense mechanism", "defense mechanisms"],
+    "proponents": ["Sigmund Freud", "Anna Freud", "George Vaillant"]
+  },
+  {
+    "label": "Transference",
+    "wikipedia": "Transference",
+    "school": "Psychoanalysis",
+    "note": "Redirecting feelings about an early figure onto the therapist.",
+    "aliases": [],
+    "proponents": ["Sigmund Freud", "Carl Jung", "Jacques Lacan"]
+  },
+  {
+    "label": "Free association",
+    "wikipedia": "Free_association_(psychology)",
+    "school": "Psychoanalysis",
+    "note": "Reporting whatever comes to mind, the basic psychoanalytic technique.",
+    "aliases": ["free-association"],
+    "proponents": ["Sigmund Freud", "Carl Jung", "Sandor Ferenczi"]
+  },
+  {
+    "label": "Collective unconscious",
+    "wikipedia": "Collective_unconscious",
+    "school": "Psychoanalysis",
+    "note": "Jung's inherited layer of archetypes shared across humanity.",
+    "aliases": [],
+    "proponents": ["Carl Jung", "Marie-Louise von Franz", "Erich Neumann"]
+  },
+  {
+    "label": "Psychosexual development",
+    "wikipedia": "Psychosexual_development",
+    "school": "Psychoanalysis",
+    "note": "Freud's stages of drive development from infancy to adulthood.",
+    "aliases": [],
+    "proponents": ["Sigmund Freud"]
+  },
+  {
+    "label": "Cognitive psychology",
+    "wikipedia": "Cognitive_psychology",
+    "school": "Cognitive psychology",
+    "note": "The study of mental processes such as attention, memory and problem solving.",
+    "aliases": [],
+    "proponents": ["Ulric Neisser", "George A. Miller", "Herbert A. Simon", "Donald Broadbent", "Jerome Bruner"]
+  },
+  {
+    "label": "Cognitive dissonance",
+    "wikipedia": "Cognitive_dissonance",
+    "school": "Cognitive psychology",
+    "note": "Discomfort from holding inconsistent beliefs, which motivates attitude change.",
+    "aliases": [],
+    "proponents": ["Leon Festinger", "Elliot Aronson", "Daryl Bem"]
+  },
+  {
+    "label": "Confirmation bias",
+    "wikipedia": "Confirmation_bias",
+    "school": "Cognitive psychology",
+    "note": "Seeking and weighting information that supports existing beliefs.",
+    "aliases": [],
+    "proponents": ["Peter Wason", "Raymond Nickerson"]
+  },
+  {
+    "label": "Working memory",
+    "wikipedia": "Working_memory",
+    "school": "Cognitive psychology",
+    "note": "A limited system for holding and manipulating information during a task.",
+    "aliases": [],
+    "proponents": ["Alan Baddeley", "Graham Hitch", "George A. Miller"]
+  },
+  {
+    "label": "Forgetting curve",
+    "wikipedia": "Forgetting_curve",
+    "school": "Cognitive psychology",
+    "note": "Ebbinghaus's description of how memory decays exponentially over time.",
+    "aliases": ["Ebbinghaus forgetting curve"],
+    "proponents": ["Hermann Ebbinghaus"]
+  },
+  {
+    "label": "Spacing effect",
+    "wikipedia": "Spacing_effect",
+    "school": "Cognitive psychology",
+    "note": "Distributed practice produces better retention than massed practice.",
+    "aliases": ["spaced repetition"],
+    "proponents": ["Hermann Ebbinghaus", "Nicholas Cepeda"]
+  },
+  {
+    "label": "Fundamental attribution error",
+    "wikipedia": "Fundamental_attribution_error",
+    "school": "Social psychology",
+    "note": "Over-attributing others' behaviour to character rather than to the situation.",
+    "aliases": ["correspondence bias"],
+    "proponents": ["Lee Ross", "Fritz Heider"]
+  },
+  {
+    "label": "Halo effect",
+    "wikipedia": "Halo_effect",
+    "school": "Social psychology",
+    "note": "Letting one positive trait colour judgements of unrelated traits.",
+    "aliases": [],
+    "proponents": ["Edward Thorndike", "Richard Nisbett", "Timothy Wilson"]
+  },
+  {
+    "label": "Mere-exposure effect",
+    "wikipedia": "Mere-exposure_effect",
+    "school": "Social psychology",
+    "note": "Liking something more simply because it is familiar.",
+    "aliases": ["familiarity principle"],
+    "proponents": ["Robert Zajonc"]
+  },
+  {
+    "label": "Bystander effect",
+    "wikipedia": "Bystander_effect",
+    "school": "Social psychology",
+    "note": "Less help is offered as the number of witnesses grows.",
+    "aliases": ["bystander apathy"],
+    "proponents": ["John Darley", "Bibb Latané"]
+  },
+  {
+    "label": "Social identity theory",
+    "wikipedia": "Social_identity_theory",
+    "school": "Social psychology",
+    "note": "Self-concept derived from group memberships and intergroup comparison.",
+    "aliases": [],
+    "proponents": ["Henri Tajfel", "John Turner"]
+  },
+  {
+    "label": "Stereotype threat",
+    "wikipedia": "Stereotype_threat",
+    "school": "Social psychology",
+    "note": "Performance drops when a negative group stereotype is salient.",
+    "aliases": [],
+    "proponents": ["Claude Steele", "Joshua Aronson"]
+  },
+  {
+    "label": "Milgram experiment",
+    "wikipedia": "Milgram_experiment",
+    "school": "Social psychology",
+    "note": "Obedience to authority persisted even when it harmed another person.",
+    "aliases": ["Milgram obedience study"],
+    "proponents": ["Stanley Milgram"]
+  },
+  {
+    "label": "Stanford prison experiment",
+    "wikipedia": "Stanford_prison_experiment",
+    "school": "Social psychology",
+    "note": "Assigned roles produced abusive guard behaviour within days.",
+    "aliases": ["Stanford prison study"],
+    "proponents": ["Philip Zimbardo"]
+  },
+  {
+    "label": "Humanistic psychology",
+    "wikipedia": "Humanistic_psychology",
+    "school": "Humanistic psychology",
+    "note": "A psychology of growth, meaning and the whole person.",
+    "aliases": [],
+    "proponents": ["Abraham Maslow", "Carl Rogers", "Rollo May", "Viktor Frankl"]
+  },
+  {
+    "label": "Self-actualization",
+    "wikipedia": "Self-actualization",
+    "school": "Humanistic psychology",
+    "note": "Fulfilling one's potential, at the top of Maslow's hierarchy.",
+    "aliases": ["self-actualisation"],
+    "proponents": ["Abraham Maslow", "Carl Rogers", "Kurt Goldstein"]
+  },
+  {
+    "label": "Hierarchy of needs",
+    "wikipedia": "Maslow's_hierarchy_of_needs",
+    "school": "Humanistic psychology",
+    "note": "Maslow's five-tier model of human motivation.",
+    "aliases": ["Maslow's hierarchy of needs"],
+    "proponents": ["Abraham Maslow"]
+  },
+  {
+    "label": "Person-centered therapy",
+    "wikipedia": "Person-centered_therapy",
+    "school": "Humanistic psychology",
+    "note": "Rogers' therapy built on unconditional positive regard and empathy.",
+    "aliases": ["client-centered therapy", "person-centred therapy"],
+    "proponents": ["Carl Rogers"]
+  },
+  {
+    "label": "Logotherapy",
+    "wikipedia": "Logotherapy",
+    "school": "Humanistic psychology",
+    "note": "Frankl's therapy centred on meaning and responsibility.",
+    "aliases": [],
+    "proponents": ["Viktor Frankl"]
+  },
+  {
+    "label": "Self-determination theory",
+    "wikipedia": "Self-determination_theory",
+    "school": "Humanistic psychology",
+    "note": "Motivation driven by autonomy, competence and relatedness.",
+    "aliases": [],
+    "proponents": ["Edward Deci", "Richard Ryan"]
+  },
+  {
+    "label": "Attachment theory",
+    "wikipedia": "Attachment_theory",
+    "school": "Developmental psychology",
+    "note": "Early bonds with caregivers shape later relationships.",
+    "aliases": [],
+    "proponents": ["John Bowlby", "Mary Ainsworth", "Harry Harlow", "Mary Main"]
+  },
+  {
+    "label": "Psychosocial development",
+    "wikipedia": "Erikson's_stages_of_psychosocial_development",
+    "school": "Developmental psychology",
+    "note": "Erikson's eight stages of identity and social development.",
+    "aliases": ["Erikson's stages"],
+    "proponents": ["Erik Erikson", "James Marcia"]
+  },
+  {
+    "label": "Zone of proximal development",
+    "wikipedia": "Zone_of_proximal_development",
+    "school": "Developmental psychology",
+    "note": "The gap between what a learner can do alone and what they can do with help.",
+    "aliases": ["ZPD"],
+    "proponents": ["Lev Vygotsky", "David Wood", "Jerome Bruner"]
+  },
+  {
+    "label": "Kohlberg's stages of moral development",
+    "wikipedia": "Kohlberg's_stages_of_moral_development",
+    "school": "Developmental psychology",
+    "note": "Moral reasoning moving from punishment and conformity to principle.",
+    "aliases": ["moral development"],
+    "proponents": ["Lawrence Kohlberg", "Carol Gilligan"]
+  },
+  {
+    "label": "Parenting styles",
+    "wikipedia": "Parenting_styles",
+    "school": "Developmental psychology",
+    "note": "Authoritative, authoritarian, permissive and neglectful patterns.",
+    "aliases": [],
+    "proponents": ["Diana Baumrind", "Eleanor Maccoby", "John Martin"]
+  },
+  {
+    "label": "Ecological systems theory",
+    "wikipedia": "Ecological_systems_theory",
+    "school": "Developmental psychology",
+    "note": "Development nested in micro, meso, exo, macro and chrono systems.",
+    "aliases": [],
+    "proponents": ["Urie Bronfenbrenner"]
+  },
+  {
+    "label": "Big Five personality traits",
+    "wikipedia": "Big_Five_personality_traits",
+    "school": "Intelligence and assessment",
+    "note": "Openness, conscientiousness, extraversion, agreeableness and neuroticism.",
+    "aliases": ["Big Five", "OCEAN"],
+    "proponents": ["Gordon Allport", "Raymond Cattell", "Hans Eysenck", "Robert McCrae", "Paul Costa"]
+  },
+  {
+    "label": "Psychometrics",
+    "wikipedia": "Psychometrics",
+    "school": "Intelligence and assessment",
+    "note": "The science of measuring psychological attributes.",
+    "aliases": [],
+    "proponents": ["Charles Spearman", "Lee Cronbach", "L. L. Thurstone", "Georg Rasch"]
+  },
+  {
+    "label": "Item response theory",
+    "wikipedia": "Item_response_theory",
+    "school": "Intelligence and assessment",
+    "note": "Modelling the probability of a response from ability and item difficulty.",
+    "aliases": ["IRT"],
+    "proponents": ["Georg Rasch", "Allan Birnbaum", "Frederic Lord"]
+  },
+  {
+    "label": "Classical test theory",
+    "wikipedia": "Classical_test_theory",
+    "school": "Intelligence and assessment",
+    "note": "Observed score as true score plus measurement error.",
+    "aliases": ["true score theory"],
+    "proponents": ["Charles Spearman", "Lee Cronbach"]
+  },
+  {
+    "label": "Theory of multiple intelligences",
+    "wikipedia": "Theory_of_multiple_intelligences",
+    "school": "Intelligence and assessment",
+    "note": "Gardner's eight relatively independent intelligences.",
+    "aliases": ["multiple intelligences"],
+    "proponents": ["Howard Gardner"]
+  },
+  {
+    "label": "Triarchic theory of intelligence",
+    "wikipedia": "Triarchic_theory_of_intelligence",
+    "school": "Intelligence and assessment",
+    "note": "Sternberg's analytical, creative and practical intelligence.",
+    "aliases": ["triarchic theory"],
+    "proponents": ["Robert Sternberg"]
+  },
+  {
+    "label": "Emotional intelligence",
+    "wikipedia": "Emotional_intelligence",
+    "school": "Intelligence and assessment",
+    "note": "Perceiving, using, understanding and managing emotions.",
+    "aliases": ["EQ", "EI"],
+    "proponents": ["Peter Salovey", "John Mayer", "Daniel Goleman"]
+  },
+  {
+    "label": "Flynn effect",
+    "wikipedia": "Flynn_effect",
+    "school": "Intelligence and assessment",
+    "note": "Rising average IQ scores across generations.",
+    "aliases": [],
+    "proponents": ["James Flynn"]
+  },
+  {
+    "label": "Cognitive behavioral therapy",
+    "wikipedia": "Cognitive_behavioral_therapy",
+    "school": "Clinical psychology",
+    "note": "Changing distorted thoughts and behaviour to treat distress.",
+    "aliases": ["CBT", "cognitive behavioural therapy"],
+    "proponents": ["Aaron Beck", "Albert Ellis"]
+  }
+]

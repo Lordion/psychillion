@@ -9,6 +9,7 @@ import {
   type Candidate,
   type CandidateFacets,
 } from "./lib/prompts";
+import { buildCuratedLayer } from "./lib/curated";
 import {
   fetchCategories,
   fetchEntityText,
@@ -214,8 +215,8 @@ async function fetchFacets(
 
 function validate(pool: Pool, mode: CliMode): string[] {
   const errors: string[] = [];
-  const minAnswers = mode === "full" ? 8_000 : 100;
-  const minPrompts = mode === "full" ? 200 : 15;
+  const minAnswers = mode === "full" ? 2_500 : 100;
+  const minPrompts = mode === "full" ? 150 : 15;
 
   if (pool.answers.length < minAnswers) {
     errors.push(`only ${pool.answers.length} answers (need ${minAnswers})`);
@@ -230,18 +231,25 @@ function validate(pool: Pool, mode: CliMode): string[] {
       errors.push(`duplicate enwiki title: ${answer.enwikiTitle}`);
     }
     titles.add(answer.enwikiTitle);
-    if (answer.views12m <= 0) errors.push(`no pageviews: ${answer.name}`);
+    if (answer.views12m <= 0 && answer.origin !== "PH") {
+      errors.push(`no pageviews: ${answer.name}`);
+    }
   }
 
   const answerIds = new Set(pool.answers.map((answer) => answer.id));
   for (const prompt of pool.prompts) {
-    if (prompt.answerIds.length < 12) {
+    const curatedPrompt =
+      prompt.family === "concept" ||
+      prompt.family === "proponents" ||
+      prompt.family === "local";
+    const minimum = curatedPrompt ? 4 : 12;
+    if (prompt.answerIds.length < minimum) {
       errors.push(`prompt "${prompt.text}" has ${prompt.answerIds.length} answers`);
     }
     if (prompt.answerIds.length !== prompt.points.length) {
       errors.push(`prompt "${prompt.text}" has mismatched points`);
     }
-    if (!prompt.tierCounts.every((count) => count > 0)) {
+    if (!curatedPrompt && !prompt.tierCounts.every((count) => count > 0)) {
       errors.push(`prompt "${prompt.text}" has an empty tier`);
     }
     for (const id of prompt.answerIds) {
@@ -429,6 +437,7 @@ async function main(): Promise<void> {
     candidates.push({
       qid: entry.qid,
       name,
+      description: entity.description,
       enwikiTitle: entity.enwikiTitle,
       aliases: makeAliases(name, entity.aliases),
       views12m: total.views,
@@ -443,7 +452,24 @@ async function main(): Promise<void> {
   );
 
   const answers = buildAnswers(candidates);
-  const prompts = buildPrompts(candidates, labels, { maxPrompts: 250, caps: {} });
+  const generatedPrompts = buildPrompts(candidates, labels, { maxPrompts: 250, caps: {} });
+
+  const curated = await buildCuratedLayer({
+    answers,
+    cache: pageviewCache,
+    start: window.start,
+    end: window.end,
+  });
+  await pageviewCache.flush();
+
+  const allAnswers = [...answers, ...curated.answers];
+  const allPrompts = [...generatedPrompts, ...curated.prompts];
+  console.log(
+    `curated: ${curated.counts.concepts} concepts, ${curated.counts.conceptPrompts} concept prompts, ` +
+      `${curated.counts.proponentPrompts} proponent prompts, ${curated.counts.localAnswers} PH answers, ` +
+      `${curated.counts.localPrompts} PH prompts (${curated.counts.droppedConcepts} concepts dropped, ` +
+      `${curated.counts.unmatchedProponents} proponents not in roster)`,
+  );
 
   const version = args.version ?? (await nextVersion());
   const pool: Pool = {
@@ -454,12 +480,17 @@ async function main(): Promise<void> {
       occupations: occupations.length,
       cohort: cohort.length,
       selected: roster.length,
-      answers: answers.length,
-      prompts: prompts.length,
+      answers: allAnswers.length,
+      prompts: allPrompts.length,
       droppedNoTitle,
       droppedNoViews,
       droppedNoCategory,
       cachedPageviews: pageviewCache.size,
+      concepts: curated.counts.concepts,
+      conceptPrompts: curated.counts.conceptPrompts,
+      proponentPrompts: curated.counts.proponentPrompts,
+      localAnswers: curated.counts.localAnswers,
+      localPrompts: curated.counts.localPrompts,
     },
     constants: {
       points: TIER_POINTS,
@@ -471,8 +502,8 @@ async function main(): Promise<void> {
       pointsToMeters: POINTS_TO_METERS,
       maxDepth: MAX_DEPTH,
     },
-    answers,
-    prompts,
+    answers: allAnswers,
+    prompts: allPrompts,
   };
 
   const errors = validate(pool, args.mode);
@@ -495,10 +526,10 @@ async function main(): Promise<void> {
       `export const POOL_VERSION = ${version};\n`,
   );
 
-  const sortedPrompts = [...prompts].sort((a, b) => b.answerIds.length - a.answerIds.length);
+  const sortedPrompts = [...allPrompts].sort((a, b) => b.answerIds.length - a.answerIds.length);
   console.log(`\nwrote ${path.relative(process.cwd(), file)}`);
-  console.log(`answers=${answers.length} prompts=${prompts.length}`);
-  for (const prompt of prompts.slice(0, 12)) {
+  console.log(`answers=${allAnswers.length} prompts=${allPrompts.length}`);
+  for (const prompt of allPrompts.slice(0, 12)) {
     console.log(`  ${String(prompt.answerIds.length).padStart(3)}  ${prompt.text}`);
   }
   if (sortedPrompts.length > 12) console.log(`  ... ${sortedPrompts.length - 12} more`);

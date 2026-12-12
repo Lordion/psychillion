@@ -13,6 +13,11 @@ The project's domain language. If a term here disagrees with the code, one of th
 | **Run** | A whole endless session: a chain of stages ending at the first failed gate. Depth accumulates across stages. |
 | **Gate** | The stage pass mark, 250 pts (= 2,500 m) out of 700. Miss it and the run ends. |
 | **Bubble** | One of three lives in an endless run. A miss bursts one; at zero the run ends, whatever the gate says. |
+| **Concept** | An answer that is an idea (classical conditioning, kapwa), not a person. Has no surname and never uses the surname matcher. |
+| **Proponent prompt** | "Name a psychologist who developed or extended X". Pool is the curated proponent list; minimum four answers. |
+| **Curated layer** | Hand-authored answers and prompts (concepts, Filipino canon) with curated points, outside the pageview pipeline. |
+| **Note** | The one-line explanation shown under an answer at the reveal and in the summary. |
+| **Local set** | The Filipino psychology layer: four proponents and twelve concepts, marked `origin: "PH"`. |
 | **Depth** | `points × 10 m`. The game's unit of score. A perfect dive is 7,000 m. |
 | **Tier** | One of six rarity bands (Plankton → One in a Krillion) computed per prompt from pageview rank. Carries a point value. |
 | **Rank** | An answer's position inside its prompt's pool, 1 = most viewed. Shown in the reveal. |

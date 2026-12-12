@@ -177,6 +177,7 @@ interface WbGetEntitiesResponse {
     {
       missing?: string;
       labels?: Record<string, { value: string }>;
+      descriptions?: Record<string, { value: string }>;
       aliases?: Record<string, Array<{ value: string }>>;
       sitelinks?: Record<string, { title: string }>;
     }
@@ -186,6 +187,7 @@ interface WbGetEntitiesResponse {
 export interface EntityText {
   qid: string;
   label: string;
+  description: string;
   aliases: string[];
   enwikiTitle: string | null;
 }
@@ -199,14 +201,14 @@ export async function fetchEntityText(
 
   for (let start = 0; start < unique.length; start += 50) {
     const batch = unique.slice(start, start + 50);
-    const cacheKey = `wb:${batch.join("|")}`;
+    const cacheKey = `wb:v2:${batch.join("|")}`;
     let data = cache.get<WbGetEntitiesResponse>(cacheKey);
 
     if (data === undefined) {
       const params = new URLSearchParams({
         action: "wbgetentities",
         ids: batch.join("|"),
-        props: "labels|aliases|sitelinks",
+        props: "labels|aliases|sitelinks|descriptions",
         languages: "en",
         sitefilter: "enwiki",
         format: "json",
@@ -228,6 +230,7 @@ export async function fetchEntityText(
       out.set(qid, {
         qid,
         label,
+        description: entity.descriptions?.en?.value ?? "",
         aliases: (entity.aliases?.en ?? []).map((alias) => alias.value),
         enwikiTitle: entity.sitelinks?.enwiki?.title ?? null,
       });

@@ -58,6 +58,7 @@ export interface CandidateFacets {
 export interface Candidate {
   qid: string;
   name: string;
+  description: string;
   enwikiTitle: string;
   aliases: string[];
   views12m: number;
@@ -122,6 +123,11 @@ export function buildAnswers(candidates: readonly Candidate[]): Answer[] {
     enwikiTitle: candidate.enwikiTitle,
     views12m: candidate.views12m,
     sitelinks: candidate.sitelinks,
+    kind: "person" as const,
+    note: candidate.description,
+    origin: candidate.facets.nationality.includes("Q928")
+      ? ("PH" as const)
+      : ("global" as const),
   }));
 }
 

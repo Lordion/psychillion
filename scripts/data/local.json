@@ -1,0 +1,135 @@
+{
+  "note": "Hand-curated Filipino psychology layer. These items have no reliable pageview signal, so their point values are curated, not derived. Reviewed content, not generated.",
+  "people": [
+    {
+      "name": "Virgilio G. Enriquez",
+      "aliases": ["Virgilio Enriquez"],
+      "note": "Father of Sikolohiyang Pilipino; placed kapwa at the centre of Filipino personhood.",
+      "points": 10
+    },
+    {
+      "name": "Alfredo V. Lagmay",
+      "aliases": ["Alfredo Lagmay"],
+      "note": "Pioneer of scientific psychology in the Philippines; mentor of the Sikolohiyang Pilipino generation.",
+      "points": 30
+    },
+    {
+      "name": "Jaime C. Bulatao",
+      "aliases": ["Jaime Bulatao"],
+      "note": "Jesuit psychologist known for the split-level personality and Filipino religious psychology.",
+      "points": 60
+    },
+    {
+      "name": "Rogelia Pe-Pua",
+      "aliases": ["Rogelia Pe Pua"],
+      "note": "Sikolohiyang Pilipino scholar; co-author of its foundational reader and of pakikiramdam methods.",
+      "points": 85
+    }
+  ],
+  "concepts": [
+    {
+      "name": "Kapwa",
+      "aliases": ["kapwa"],
+      "note": "The shared inner self; the core concept of Sikolohiyang Pilipino.",
+      "points": 10
+    },
+    {
+      "name": "Pakikipagkapwa",
+      "aliases": ["pakikipag-kapwa"],
+      "note": "Relating to the other as a fellow human being, not as an outsider.",
+      "points": 15
+    },
+    {
+      "name": "Pakikisama",
+      "aliases": [],
+      "note": "Getting along with the group; yielding for the sake of harmony.",
+      "points": 15
+    },
+    {
+      "name": "Hiya",
+      "aliases": [],
+      "note": "Social shame; sensitivity to propriety and to the eyes of others.",
+      "points": 30
+    },
+    {
+      "name": "Utang na loob",
+      "aliases": ["utang na loob"],
+      "note": "A debt of gratitude that binds helper and recipient.",
+      "points": 30
+    },
+    {
+      "name": "Bahala na",
+      "aliases": [],
+      "note": "Leaving outcomes to fate; also read as risk-taking and faith.",
+      "points": 60
+    },
+    {
+      "name": "Amor propio",
+      "aliases": [],
+      "note": "Self-regard tied to social face and reputation.",
+      "points": 60
+    },
+    {
+      "name": "Dangal",
+      "aliases": [],
+      "note": "Honour and dignity.",
+      "points": 85
+    },
+    {
+      "name": "Kagandahang-loob",
+      "aliases": ["kagandahang loob"],
+      "note": "Shared humanity expressed as generosity of spirit.",
+      "points": 85
+    },
+    {
+      "name": "Pagmamalasakit",
+      "aliases": [],
+      "note": "Active concern and care for others.",
+      "points": 85
+    },
+    {
+      "name": "Pakikiramdam",
+      "aliases": [],
+      "note": "Shared inner perception; sensing what another person feels.",
+      "points": 100
+    },
+    {
+      "name": "Pakikibaka",
+      "aliases": [],
+      "note": "Collective struggle and resistance.",
+      "points": 100
+    }
+  ],
+  "prompts": [
+    {
+      "id": "local:proponents",
+      "text": "Name a proponent of Sikolohiyang Pilipino",
+      "kind": "people",
+      "refs": [
+        "Virgilio G. Enriquez",
+        "Alfredo V. Lagmay",
+        "Jaime C. Bulatao",
+        "Rogelia Pe-Pua"
+      ]
+    },
+    {
+      "id": "local:concepts",
+      "text": "Name a psychology concept that originated in the Philippines",
+      "kind": "concepts",
+      "refs": [
+        "Kapwa",
+        "Pakikipagkapwa",
+        "Pakikisama",
+        "Hiya",
+        "Utang na loob",
+        "Bahala na",
+        "Amor propio",
+        "Dangal",
+        "Kagandahang-loob",
+        "Pagmamalasakit",
+        "Pakikiramdam",
+        "Pakikibaka"
+      ]
+    }
+  ]
+}

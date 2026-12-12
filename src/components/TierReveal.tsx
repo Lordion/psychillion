@@ -48,14 +48,22 @@ export function TierReveal({
             </span>
           </div>
 
+          {answer.note.length > 0 ? (
+            <p className="mt-2 text-sm leading-relaxed text-slate-400">
+              {answer.note}
+            </p>
+          ) : null}
+
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <TierBadge tier={tier} points={result.points} />
             <span className="tabular text-xs text-slate-400">
               #{rank} of this prompt&apos;s pool
             </span>
-            <span className="tabular text-xs text-slate-500">
-              {views(answer.views12m)} views in 12 mo
-            </span>
+            {answer.views12m > 0 ? (
+              <span className="tabular text-xs text-slate-500">
+                {views(answer.views12m)} views in 12 mo
+              </span>
+            ) : null}
           </div>
         </>
       ) : (

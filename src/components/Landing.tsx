@@ -248,6 +248,11 @@ export function Landing() {
               You start each endless run with three bubbles. Every miss bursts
               one. Lose all three and the dive ends.
             </p>
+            <p>
+              Prompts mix people, concepts and the Filipino psychology canon:
+              Sikolohiyang Pilipino proponents and concepts such as kapwa,
+              pakikiramdam and utang na loob, with curated explanations.
+            </p>
             <p className="text-xs text-slate-500">
               Prompts are generated from Wikidata; rarity comes from Wikimedia
               pageviews. No answer is written by hand.

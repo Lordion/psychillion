@@ -1,5 +1,8 @@
 export type AnswerId = number;
 
+export type AnswerKind = "person" | "concept";
+export type AnswerOrigin = "global" | "PH";
+
 export type TierIndex = 0 | 1 | 2 | 3 | 4 | 5;
 export type TierCounts = [number, number, number, number, number, number];
 
@@ -16,6 +19,10 @@ export interface Answer {
   enwikiTitle: string;
   views12m: number;
   sitelinks: number;
+  kind: AnswerKind;
+  /** One-line "known for" explanation shown at the reveal. */
+  note: string;
+  origin: AnswerOrigin;
 }
 
 export type PromptFamily =
@@ -23,7 +30,10 @@ export type PromptFamily =
   | "institution"
   | "field"
   | "award"
-  | "century";
+  | "century"
+  | "concept"
+  | "proponents"
+  | "local";
 
 export interface Prompt {
   id: string;

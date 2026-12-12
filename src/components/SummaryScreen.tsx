@@ -180,6 +180,12 @@ export function SummaryScreen({
                 )}
               </div>
 
+              {answer !== null && answer.note.length > 0 ? (
+                <p className="mt-1 text-xs leading-relaxed text-slate-500">
+                  {answer.note}
+                </p>
+              ) : null}
+
               {rarest === null ? null : (
                 <p className="mt-2 text-xs text-slate-500">
                   Rarest answer:{" "}

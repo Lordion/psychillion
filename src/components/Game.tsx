@@ -12,7 +12,6 @@ import { PromptCard } from "@/components/PromptCard";
 import { SummaryScreen } from "@/components/SummaryScreen";
 import { TierReveal } from "@/components/TierReveal";
 import { usePsychillionGame } from "@/hooks/usePsychillionGame";
-import { formatDepth } from "@/lib/share";
 import { GATE, LIVES, MAX_DEPTH, QUESTIONS_PER_DIVE, TIMER_FLOOR, TIMER_START } from "@/lib/timer";
 
 export function Game({ mode }: { mode: "daily" | "endless" }) {
@@ -213,12 +212,6 @@ export function Game({ mode }: { mode: "daily" | "endless" }) {
             onRestart={game.restart}
             date={game.record?.date ?? new Date().toISOString().slice(0, 10)}
           />
-        ) : null}
-
-        {game.status === "playing" ? (
-          <p className="mt-6 text-center text-[11px] text-slate-600">
-            Depth {formatDepth(game.depth)} of {formatDepth(MAX_DEPTH)}
-          </p>
         ) : null}
       </main>
     </>

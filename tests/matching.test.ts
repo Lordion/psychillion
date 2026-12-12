@@ -22,6 +22,9 @@ function answer(id: AnswerId, name: string, aliases: string[] = []): Answer {
     enwikiTitle: name.replace(/\s+/g, "_"),
     views12m: 1_000_000 - id * 1_000,
     sitelinks: 100 - id,
+    kind: "person",
+    note: "",
+    origin: "global",
   };
 }
 

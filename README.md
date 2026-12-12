@@ -33,7 +33,9 @@ The app runs against the committed pool in `public/data/`; you do not need to se
 
 - Cohort: Wikidata occupation union (psychologist + subclasses, psychoanalyst, psychotherapist) **filtered by human-curated English Wikipedia categories** — occupation alone includes Ted Bundy and Monica Lewinsky.
 - Scored by trailing-12-month English Wikipedia pageviews (`agent=user`).
+- Concepts, proponent prompts and the Filipino psychology layer come from curated JSON (`scripts/data/`), with explicit points for the Filipino set.
 - Tiers are relative to each prompt's pool, allocated by largest remainder.
+- Every answer carries a one-line note shown at the reveal.
 - Requests use a 3 req/s limiter and a local, gitignored cache in `scripts/.cache/`. The compiled pool asset is what gets committed.
 
 Design decisions live in `docs/adr/`; vocabulary in `docs/glossary.md`.

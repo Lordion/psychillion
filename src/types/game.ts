@@ -97,12 +97,6 @@ export interface DiveRecord {
 
 export interface RunState {
   seed: number;
-  cycle: number;
-  deck: string[];
-  cursor: number;
-  roundIds: string[];
-  /** 0-based index within the current stage. */
-  index: number;
   /** 1-based stage number. */
   stage: number;
   /** Bubbles left in the run. */
@@ -110,7 +104,12 @@ export interface RunState {
   /** 0-based count of answered questions in the run. */
   questionIndex: number;
   depth: number;
+  roundIds: string[];
+  /** 0-based index within the current stage. */
+  index: number;
   stageResults: QuestionResult[];
+  /** Prompt ids already used in this run, to avoid repeats. */
+  used: string[];
 }
 
 export interface Stats {

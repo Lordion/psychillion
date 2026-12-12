@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { buildGlobalIndex, createMatcher } from "@/lib/matching";
 import { poolSource } from "@/lib/pool";
-import { cycleDeck, dailySeed, fnv1a32, pickPrompts } from "@/lib/seed";
+import { dailySeed, fnv1a32 } from "@/lib/seed";
+import { drawDive, hardCountForStage } from "@/lib/draw";
 import { clearRun, loadDailyRecord, loadRun, loadStats, saveDailyRecord, saveRun, saveStats, todayUTC } from "@/lib/storage";
 import { isMiss, livesAfter } from "@/lib/lives";
 import { GATE, LIVES, POINTS_TO_METERS, QUESTIONS_PER_DIVE, TIMER_START, ceilingFor } from "@/lib/timer";
@@ -118,12 +119,6 @@ export function usePsychillionGame(mode: GameMode): Game {
     return map;
   }, [pool]);
 
-  const promptById = useMemo(() => {
-    const map = new Map<string, Prompt>();
-    for (const prompt of pool?.prompts ?? []) map.set(prompt.id, prompt);
-    return map;
-  }, [pool]);
-
   const globalIndex = useMemo(
     () => buildGlobalIndex(pool?.answers ?? []),
     [pool],
@@ -168,7 +163,11 @@ export function usePsychillionGame(mode: GameMode): Game {
               .map((id) => loaded.prompts.find((entry) => entry.id === id))
               .filter((entry): entry is Prompt => entry !== undefined);
             if (restored.length === 7) {
-              const restoredRun = { ...saved, lives: saved.lives ?? LIVES };
+              const restoredRun = {
+                ...saved,
+                lives: saved.lives ?? LIVES,
+                used: saved.used ?? saved.roundIds,
+              };
               runRef.current = restoredRun;
               setRun(restoredRun);
               setPrompts(restored);
@@ -345,44 +344,38 @@ export function usePsychillionGame(mode: GameMode): Game {
     }
     saveStats(stats);
 
-    const deckIds = pool?.prompts.map((entry) => entry.id) ?? [];
-    let cursor = currentRun.cursor + QUESTIONS_PER_DIVE;
-    let cycle = currentRun.cycle;
-    let deck = currentRun.deck;
-    if (cursor + QUESTIONS_PER_DIVE > deck.length) {
-      cycle += 1;
-      deck = cycleDeck(deckIds, currentRun.seed, cycle);
-      cursor = 0;
-    }
-    const roundIds = pickPrompts(deck, cursor, QUESTIONS_PER_DIVE);
-    const roundPrompts = roundIds
-      .map((id) => promptById.get(id))
-      .filter((entry): entry is Prompt => entry !== undefined);
-    if (roundPrompts.length < QUESTIONS_PER_DIVE) {
+    const nextStage = currentRun.stage + 1;
+    const stageSeed = fnv1a32(`${currentRun.seed}:stage:${nextStage}`);
+    const round = drawDive(
+      pool?.prompts ?? [],
+      stageSeed,
+      hardCountForStage(currentRun.seed, nextStage),
+      new Set(currentRun.used),
+    );
+    if (round.length < QUESTIONS_PER_DIVE) {
       finishRun(finalResults);
       return;
     }
+    const roundIds = round.map((entry) => entry.id);
 
     persistRun({
       ...currentRun,
       lives,
-      cycle,
-      deck,
-      cursor,
+      stage: nextStage,
       roundIds,
+      used: [...currentRun.used, ...roundIds],
       index: 0,
-      stage: currentRun.stage + 1,
       questionIndex: currentRun.questionIndex + 1,
       depth: currentRun.depth + points * POINTS_TO_METERS,
       stageResults: [],
     });
-    setPrompts(roundPrompts);
+    setPrompts(round);
     setIndex(0);
     setQuestionNumber((value) => value + 1);
     setRemaining(ceilingFor(questionNumber + 1));
     setResults([]);
     setStagePassed(null);
-  }, [reveal, index, results, mode, finishDaily, finishRun, persistRun, pool, promptById, questionNumber]);
+  }, [reveal, index, results, mode, finishDaily, finishRun, persistRun, pool, questionNumber]);
 
   const resolveAnswer = useCallback(
     (id: AnswerId, typed: string) => {
@@ -526,7 +519,6 @@ export function usePsychillionGame(mode: GameMode): Game {
   const begin = useCallback(
     (nextPractice: boolean) => {
       if (pool === null) return;
-      const ids = pool.prompts.map((entry) => entry.id);
       setPractice(nextPractice);
       setRecord(null);
       setStagePassed(null);
@@ -540,44 +532,37 @@ export function usePsychillionGame(mode: GameMode): Game {
 
       if (mode === "daily") {
         const seed = dailySeed(dateRef.current, pool.poolVersion);
-        const ids7 = pickPrompts(cycleDeck(ids, seed, 0), 0, QUESTIONS_PER_DIVE);
-        setPrompts(
-          ids7
-            .map((id) => promptById.get(id))
-            .filter((entry): entry is Prompt => entry !== undefined),
-        );
+        setPrompts(drawDive(pool.prompts, seed, 1));
       } else {
         const seed = fnv1a32(
           typeof crypto !== "undefined" && "randomUUID" in crypto
             ? crypto.randomUUID()
             : `${Date.now()}:${Math.random()}`,
         );
-        const deck = cycleDeck(ids, seed, 0);
-        const roundIds = pickPrompts(deck, 0, QUESTIONS_PER_DIVE);
+        const round = drawDive(
+          pool.prompts,
+          fnv1a32(`${seed}:stage:1`),
+          hardCountForStage(seed, 1),
+        );
+        const roundIds = round.map((entry) => entry.id);
         const initial: RunState = {
           seed,
-          cycle: 0,
-          deck,
-          cursor: 0,
-          roundIds,
-          index: 0,
           stage: 1,
           lives: LIVES,
           questionIndex: 0,
           depth: 0,
+          roundIds,
+          index: 0,
           stageResults: [],
+          used: roundIds,
         };
         persistRun(initial);
-        setPrompts(
-          roundIds
-            .map((id) => promptById.get(id))
-            .filter((entry): entry is Prompt => entry !== undefined),
-        );
+        setPrompts(round);
       }
 
       setStatus("playing");
     },
-    [pool, mode, promptById, persistRun],
+    [pool, mode, persistRun],
   );
 
   const start = useCallback(() => begin(false), [begin]);

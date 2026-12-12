@@ -38,6 +38,13 @@ The label is **informational**: it does not change points, pools or matching. It
 
 Deriving it at seed time (rather than in the client) means the label is stable for a pool version and testable without a browser.
 
+### Dive composition
+
+- **Daily: exactly one hard prompt per dive**, guaranteed by construction whenever the pool contains one.
+- **Endless: a seeded coin flip per stage.** `hardCountForStage(runSeed, stage)` yields 1 with probability 0.5 and 0 otherwise, so half the stages are hard-free. The design ceiling is two hard prompts per stage; the current policy never asks for more than one.
+- Everything else is drawn from the easy/medium pool. Prompts do not repeat within a run (`RunState.used`); if the remaining pool cannot fill a dive, the exclusion is dropped rather than failing the run.
+- The draw lives in `src/lib/draw.ts` and is unit-tested: exact quota, determinism, exclusion, and the cap.
+
 ### Skip
 
 - A **Skip** button sits beside Guess while a prompt is live.

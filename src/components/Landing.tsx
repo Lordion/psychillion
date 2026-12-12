@@ -150,7 +150,7 @@ export function Landing() {
           {TIER_LABELS.map((label, tier) => {
             const count = stats.tierCounts[tier] ?? 0;
             return (
-              <div key={label} className="flex flex-1 flex-col items-center gap-1">
+              <div key={label} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
                 <div
                   className="w-full rounded-t-sm transition-[height] duration-500"
                   style={{

@@ -75,7 +75,7 @@ export function Landing() {
           <h1 className="mt-2 text-5xl font-semibold tracking-tight text-slate-50">
             Psychillion
           </h1>
-          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate-400">
+          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate-300">
             Seven prompts. Twenty-five seconds each. The rarer the psychologist,
             the deeper you dive.
           </p>
@@ -87,7 +87,7 @@ export function Landing() {
               <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-300">
                 Daily dive
               </h2>
-              <span className="rounded-full bg-cyan-400/10 px-2 py-0.5 text-[10px] uppercase tracking-widest text-cyan-200">
+              <span className="rounded-full bg-cyan-400/10 px-2 py-0.5 text-[11px] uppercase tracking-widest text-cyan-200">
                 {stats.dailyStreak > 0
                   ? `${stats.dailyStreak} day streak`
                   : "today"}
@@ -116,7 +116,7 @@ export function Landing() {
               {record === null ? "Begin dive" : "See result"}
             </Link>
 
-            <p className="mt-3 text-center text-[11px] text-slate-400">
+            <p className="mt-3 text-center text-xs text-slate-400">
               Next dive in <span className="tabular">{countdown}</span>
             </p>
           </section>
@@ -162,10 +162,10 @@ export function Landing() {
             return (
               <div
                 key={item.key}
-                className="rounded-xl border border-white/5 bg-white/[0.03] px-3 py-3 text-center"
+                className="rounded-xl border border-white/10 bg-[#0b1e36]/75 px-3 py-3 text-center backdrop-blur"
               >
                 <Icon className="mx-auto h-3.5 w-3.5 text-slate-400" aria-hidden />
-                <p className="mt-1 text-[10px] uppercase tracking-widest text-slate-400">
+                <p className="mt-1 text-[11px] uppercase tracking-widest text-slate-400">
                   {item.label}
                 </p>
                 <p className="tabular mt-0.5 text-lg text-slate-100">
@@ -266,13 +266,13 @@ export function Landing() {
           </div>
         </details>
 
-        <footer className="mt-10 text-center text-[11px] leading-relaxed text-slate-400">
+        <footer className="mt-10 text-center text-xs leading-relaxed text-slate-300">
           <p>
             Data from Wikidata and Wikimedia pageviews (CC0). Not affiliated with
             Wikimedia.
           </p>
           <p className="mt-1">
-            <Link href="/privacy" className="underline-offset-2 hover:text-slate-400 hover:underline">
+            <Link href="/privacy" className="underline-offset-2 hover:text-white hover:underline">
               Privacy
             </Link>
           </p>

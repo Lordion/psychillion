@@ -233,6 +233,11 @@ export function OceanBackground({
         className="absolute inset-0"
       />
 
+      {/* Readability scrims: the surface zone is bright, so the header and
+          footer need a dark ramp behind text. */}
+      <div className="absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-[#020812]/80 via-[#020812]/35 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-[#020812]/85 via-[#020812]/40 to-transparent" />
+
       {/* Depth ruler, left edge, only when a depth is being tracked. */}
       {depth === undefined ? null : (
         <div className="absolute left-3 top-0 hidden h-dvh w-28 overflow-hidden sm:block">

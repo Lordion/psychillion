@@ -36,6 +36,8 @@ So an entity enters the roster only if its English Wikipedia article carries a c
 
 Every entity must additionally have an enwiki sitelink.
 
+**Category pagination is load-bearing.** `cllimit=max` caps a single API *response* at 500 categories, not a single title. A 50-title batch routinely needs several responses; the fetch follows the `continue` token and merges the pages. Without that loop, notable people whose categories landed on page two were silently dropped from the roster — the first full seed lost Bandura, Erikson, Zimbardo, Neisser, Ainsworth and Cronbach. Any future category request must page, or use batches small enough that one response covers them.
+
 ### Names
 
 - **Canonical name = enwiki title** with parenthetical disambiguation stripped (`John Smith (psychologist)` → `John Smith`). Wikidata's English label is aliased. This matters: Fromm's label is literally `Erick Fromm`.

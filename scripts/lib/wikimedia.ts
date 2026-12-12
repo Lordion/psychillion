@@ -260,13 +260,18 @@ interface CategoriesResponse {
       categories?: Array<{ title: string }>;
     }>;
   };
+  continue?: Record<string, string>;
 }
 
 /**
  * English Wikipedia categories for a batch of article titles. Categories are
  * human-curated, which is what makes them usable as a roster filter: Wikidata's
  * `occupation: psychologist` includes people like Ted Bundy and Monica Lewinsky.
- * Keyed by the space-separated title the API echoes back.
+ *
+ * `cllimit=max` caps one *response* at 500 categories, not one title. A 50-title
+ * batch routinely needs several pages, so the continuation token must be
+ * followed — otherwise notable people whose categories land on page two are
+ * silently dropped (Bandura, Erikson, Zimbardo, Ainsworth…).
  */
 export async function fetchCategories(
   titles: readonly string[],
@@ -277,34 +282,46 @@ export async function fetchCategories(
 
   for (let start = 0; start < unique.length; start += 50) {
     const batch = unique.slice(start, start + 50);
-    const cacheKey = `cat:${fnv1a32(batch.join("|"))}`;
-    let data = cache.get<CategoriesResponse>(cacheKey);
+    const cacheKey = `cat:v2:${fnv1a32(batch.join("|"))}`;
+    let merged = cache.get<Record<string, string[]>>(cacheKey);
 
-    if (data === undefined) {
-      const params = new URLSearchParams({
+    if (merged === undefined) {
+      merged = {};
+      let params: Record<string, string> = {
         action: "query",
         prop: "categories",
         cllimit: "max",
         titles: batch.join("|"),
         format: "json",
         formatversion: "2",
-      });
-      data =
-        (await fetchJson<CategoriesResponse>(
-          `https://en.wikipedia.org/w/api.php?${params.toString()}`,
+      };
+
+      for (let page = 0; page < 20; page += 1) {
+        const data = await fetchJson<CategoriesResponse>(
+          `https://en.wikipedia.org/w/api.php?${new URLSearchParams(params).toString()}`,
           {},
-        )) ?? {};
-      cache.set(cacheKey, data);
+        );
+        if (data === null) break;
+
+        for (const entry of data.query?.pages ?? []) {
+          if (entry.missing === true) continue;
+          const list = merged[entry.title] ?? [];
+          for (const category of entry.categories ?? []) {
+            const name = category.title.replace(/^Category:/, "");
+            if (!list.includes(name)) list.push(name);
+          }
+          merged[entry.title] = list;
+        }
+
+        if (data.continue === undefined) break;
+        params = { ...params, ...data.continue };
+      }
+
+      cache.set(cacheKey, merged);
     }
 
-    for (const page of data.query?.pages ?? []) {
-      if (page.missing === true) continue;
-      out.set(
-        page.title,
-        (page.categories ?? []).map((category) =>
-          category.title.replace(/^Category:/, ""),
-        ),
-      );
+    for (const [title, categories] of Object.entries(merged)) {
+      out.set(title, categories);
     }
 
     if ((start / 50) % 10 === 9) await cache.flush();

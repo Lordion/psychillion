@@ -16,6 +16,11 @@ function percent(value: number, maxDepth: number): number {
   return Math.min(100, Math.max(0, (value / maxDepth) * 100));
 }
 
+/**
+ * Vertical descent meter. The fill runs on the same spring as the background
+ * and the depth number, so a 1,000 m answer reads as one continuous drop.
+ */
+
 function AnimatedDepth({ value }: { value: MotionValue<number> }) {
   const [text, setText] = useState(() => formatDepth(value.get()));
   useMotionValueEvent(value, "change", (next) => setText(formatDepth(next)));
@@ -54,52 +59,6 @@ export function DepthGauge({
           <span key={marker}>{marker.toLocaleString("en-US")} m</span>
         ))}
       </div>
-    </div>
-  );
-}
-
-/**
- * Vertical descent rail. The fill and the marker run on the same spring as the
- * gauge and the background, so a 1,000 m answer reads as a real drop.
- */
-export function DepthRail({
-  depth,
-  maxDepth,
-}: {
-  depth: MotionValue<number>;
-  maxDepth: number;
-}) {
-  const fill = useTransform(depth, (value) => `${percent(value, maxDepth)}%`);
-  const markerTop = useTransform(
-    depth,
-    (value) => `calc(${percent(value, maxDepth)}% - 4px)`,
-  );
-
-  return (
-    <div
-      aria-hidden
-      className="pointer-events-none fixed left-4 top-1/2 z-0 hidden h-[58vh] w-px -translate-y-1/2 bg-white/10 sm:block"
-    >
-      <motion.div
-        className="absolute left-0 top-0 w-px bg-gradient-to-b from-cyan-300/80 via-sky-400/50 to-fuchsia-400/60"
-        style={{ height: fill }}
-      />
-      {MARKERS.map((marker) => (
-        <div
-          key={marker}
-          className="absolute -left-1 flex items-center gap-2"
-          style={{ top: `${(marker / maxDepth) * 100}%` }}
-        >
-          <span className="h-px w-2 bg-white/25" />
-          <span className="font-mono text-[9px] text-slate-500">
-            {marker.toLocaleString("en-US")}
-          </span>
-        </div>
-      ))}
-      <motion.div
-        className="absolute -left-[3px] h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_14px_#22d3ee]"
-        style={{ top: markerTop }}
-      />
     </div>
   );
 }

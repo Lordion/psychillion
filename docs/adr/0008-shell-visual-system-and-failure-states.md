@@ -36,11 +36,13 @@ Background `#040d1a`, cards `#0b1e36`. Tier is always accompanied by its label a
 
 ### Background
 
-- **Depth-zoned ocean.** Four full-viewport layers — surface, twilight, midnight, abyss — crossfade by depth: sunlit teal fades out by ~1,200 m, twilight by ~3,600 m, midnight by ~6,000 m, abyss takes over from there.
-- Light rays fade out by ~900 m, drifting bubbles by ~1,500 m, and bioluminescent specks fade in from ~1,100 m. A vignette deepens with depth.
-- The whole background drifts upward as the player descends, and **one spring drives the depth number, the gauge bar, the left rail and the background**, so a 1,000 m answer reads as a single continuous descent rather than four independent transitions.
-- Right side of the equation: no canvas, no WebGL. Gradients, opacity and transforms only.
-- `prefers-reduced-motion` freezes the bubbles, rays and specks, and makes every value change instant.
+- **Continuous zone interpolation.** The gradient is interpolated between exact stops: epipelagic `#0ea5e9 → #0284c7` (0–200 m), mesopelagic `#0369a1 → #075985` (200–1,000 m), bathypelagic `#0f172a → #020617` (1,000–4,000 m), abyssal `#030712 → #02040a` (4,000 m+). A sun glow and angled rays fade out by 900 m; a cyan/violet bioluminescent glow fades in from 2,500 m.
+- **Depth ruler.** A vertical strip on the left edge with a tick every 250 m and a label every 1,000 m, plus zone dividers at 200 m / 1,000 m / 4,000 m / 6,000 m. The strip is translated upward by the depth spring with the current depth pinned to a fixed 120 px indicator, so descending visibly drags the zone labels past the player.
+- **Three particle layers.** Near bubbles (6–13 px, fade by ~1,100 m), mid bubbles (3–6 px, fade by ~950 m), and bioluminescent plankton specks (fade in from ~800 m), each at a different size, speed and opacity.
+- **Descent surge.** On a *hit* (`isDiving`), each layer runs a 1.2 s one-shot plunge — translate up with a slight `scaleY` stretch — so a 1,000 m answer feels like the camera dropping, not just a number changing. It is a CSS keyframe class toggled by state, not an animation loop.
+- **One spring.** The depth number, the gauge bar, the ruler transform and the gradient stops all read from the same `useSpring` (stiffness 60, damping 18). A single answer moves all four together.
+- **No canvas, no WebGL.** Gradients, opacity and transforms only.
+- `prefers-reduced-motion` freezes bubbles, rays, specks and the plunge, and makes every value change instant.
 
 ### Icons
 

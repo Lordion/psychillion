@@ -111,10 +111,58 @@ body {
   }
 }
 
+/* Descent surge: one-shot plunge when a tier is revealed. */
+@keyframes plunge-near {
+  0% {
+    transform: translateY(0) scaleY(1);
+  }
+  30% {
+    transform: translateY(-120px) scaleY(1.09);
+  }
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+}
+@keyframes plunge-mid {
+  0% {
+    transform: translateY(0) scaleY(1);
+  }
+  30% {
+    transform: translateY(-75px) scaleY(1.06);
+  }
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+}
+@keyframes plunge-far {
+  0% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-40px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.ocean-plunge-near {
+  animation: plunge-near 1.2s ease-out;
+}
+.ocean-plunge-mid {
+  animation: plunge-mid 1.1s ease-out;
+}
+.ocean-plunge-far {
+  animation: plunge-far 1s ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ocean-bubble,
   .ocean-ray,
-  .ocean-speck {
+  .ocean-speck,
+  .ocean-plunge-near,
+  .ocean-plunge-mid,
+  .ocean-plunge-far {
     animation: none;
   }
 

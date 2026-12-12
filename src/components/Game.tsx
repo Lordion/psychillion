@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { motion, useSpring } from "motion/react";
 
-import { DepthGauge, DepthRail } from "@/components/DepthGauge";
+import { DepthGauge } from "@/components/DepthGauge";
 import { GuessInput } from "@/components/GuessInput";
 import { OceanBackground } from "@/components/OceanBackground";
 import { PromptCard } from "@/components/PromptCard";
@@ -17,6 +17,7 @@ import { GATE, LIVES, MAX_DEPTH, QUESTIONS_PER_DIVE, TIMER_FLOOR, TIMER_START } 
 export function Game({ mode }: { mode: "daily" | "endless" }) {
   const game = usePsychillionGame(mode);
   const stagePoints = game.results.reduce((sum, result) => sum + result.points, 0);
+  const isDiving = game.reveal !== null && game.reveal.answer !== null;
 
   const depthSpring = useSpring(0, { stiffness: 60, damping: 18, mass: 0.8 });
   useEffect(() => {
@@ -25,7 +26,7 @@ export function Game({ mode }: { mode: "daily" | "endless" }) {
 
   return (
     <>
-      <OceanBackground depth={depthSpring} />
+      <OceanBackground depth={depthSpring} isDiving={isDiving} />
       <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col px-4 pb-12 pt-6 sm:px-6">
         <nav className="mb-5 flex items-center justify-between text-xs text-slate-400">
           <Link
@@ -153,7 +154,6 @@ export function Game({ mode }: { mode: "daily" | "endless" }) {
 
         {game.status === "playing" && game.prompt !== null ? (
           <>
-            <DepthRail depth={depthSpring} maxDepth={MAX_DEPTH} />
             <DepthGauge depth={depthSpring} maxDepth={MAX_DEPTH} />
 
             {mode === "endless" ? (

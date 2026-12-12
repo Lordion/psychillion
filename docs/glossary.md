@@ -13,6 +13,8 @@ The project's domain language. If a term here disagrees with the code, one of th
 | **Run** | A whole endless session: a chain of stages ending at the first failed gate. Depth accumulates across stages. |
 | **Gate** | The stage pass mark, 250 pts (= 2,500 m) out of 700. Miss it and the run ends. |
 | **Bubble** | One of three lives in an endless run. A miss bursts one; at zero the run ends, whatever the gate says. |
+| **Zone** | A depth band with its own colour: epipelagic (0–200 m), mesopelagic (200–1,000 m), bathypelagic (1,000–4,000 m), abyssal/hadal (4,000 m+). |
+| **Plunge** | The 1.2 s particle surge and vertical stretch when a valid guess reveals a tier. |
 | **Concept** | An answer that is an idea (classical conditioning, kapwa), not a person. Has no surname and never uses the surname matcher. |
 | **Proponent prompt** | "Name a psychologist who developed or extended X". Pool is the curated proponent list; minimum four answers. |
 | **Curated layer** | Hand-authored answers and prompts (concepts, Filipino canon) with curated points, outside the pageview pipeline. |

@@ -1,7 +1,5 @@
-export default function Home() {
-  return (
-    <main>
-      <div>Hello world!</div>
-    </main>
-  );
+import { Landing } from "@/components/Landing";
+
+export default function HomePage() {
+  return <Landing />;
 }

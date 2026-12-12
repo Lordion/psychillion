@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# psychillion ingestion cache (disposable; the compiled pool asset is the artifact)
+/scripts/.cache/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

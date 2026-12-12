@@ -17,7 +17,7 @@ The PRD's 250-pt gate is 36% of the 700-pt maximum: roughly two 100-pt answers p
 3. **The timer ceiling ramps down per question:**
 
    ```
-   ceiling(q) = max(10, 25 − floor(max(0, q − 7) / 5))
+   ceiling(q) = max(10, 25 − ceil(max(0, q − 7) / 5))
    ```
 
    where `q` is the 1-based question index **within the run**. Q1–7 = 25.0 s, Q8–12 = 24.0 s, Q13–17 = 23.0 s, … Q82+ = 10.0 s.

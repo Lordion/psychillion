@@ -1,34 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Psychillion
 
-## Getting Started
+An endless, ocean-depth psychologist trivia game. Seven prompts per dive, 25 seconds per prompt, rarer answers score deeper. Fully deterministic, no runtime AI.
 
-First, run the development server:
+## Stack
+
+Next.js 16 (App Router) · React 19 · TypeScript (strict + `noUncheckedIndexedAccess`) · Tailwind CSS v4 · `motion` · `fuse.js` · Vitest. Static pool asset, `localStorage` for stats. No backend.
+
+## Develop
 
 ```bash
+npm install
+cp .env.example .env.local   # add WIKIMEDIA_UA_CONTACT (your email)
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The app runs against the committed pool in `public/data/`; you do not need to seed to play.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Commands
 
-## Learn More
+| Command | What it does |
+|---|---|
+| `npm run dev` | Next dev server |
+| `npm run build` | Production build |
+| `npm run seed` | Full ingestion (Wikidata + pageviews, ~40 min cold) |
+| `npm run seed:curated` | Top 400 roster members only (~5 min) |
+| `npm run test` | Unit tests for seed/scoring/matching/timer/share |
+| `npm run verify` | typecheck → lint → test → build |
 
-To learn more about Next.js, take a look at the following resources:
+## Data
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`scripts/seed-pool.ts` compiles `public/data/psychologists-pool.v{N}.json` and writes `src/data/pool-version.ts`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Cohort: Wikidata occupation union (psychologist + subclasses, psychoanalyst, psychotherapist) **filtered by human-curated English Wikipedia categories** — occupation alone includes Ted Bundy and Monica Lewinsky.
+- Scored by trailing-12-month English Wikipedia pageviews (`agent=user`).
+- Tiers are relative to each prompt's pool, allocated by largest remainder.
+- Requests use a 3 req/s limiter and a local, gitignored cache in `scripts/.cache/`. The compiled pool asset is what gets committed.
 
-## Deploy on Vercel
+Design decisions live in `docs/adr/`; vocabulary in `docs/glossary.md`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Standard Next build on Vercel. `vercel.json` marks `/data/*` immutable; the pool filename carries `poolVersion`, so a new seed must bump the version.

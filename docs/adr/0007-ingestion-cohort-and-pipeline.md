@@ -28,7 +28,13 @@ The roster is the **union of**:
 
 Psychiatrists as a bulk class are **excluded**: 2,500 of them dilutes every prompt and turns "psychologist" into a lie. Individual psychiatrists enter only via the allowlist.
 
-Every entity must additionally have an enwiki sitelink. Expected yield: roughly 8,500–9,000 answers before pageview drops.
+### Category gate
+
+Occupation is not trustworthy on its own. Measured during implementation, Wikidata classifies **Ted Bundy, Monica Lewinsky, Ben Carson, Noam Chomsky and David Copperfield** with psychology-adjacent occupations (Bundy and Lewinsky literally carry `occupation: psychologist`). A game that answers "the most famous American psychologist" with Ted Bundy is dead.
+
+So an entity enters the roster only if its English Wikipedia article carries a category matching `psychologists|psychoanalysts|psychotherapists` — a human-curated signal — **or** it is on the allowlist. Measured 2026-12-12: 8,121 cohort entities → **3,175** roster members. The category check also drops commercial "psychologists" whose only psychology category is tangential.
+
+Every entity must additionally have an enwiki sitelink.
 
 ### Names
 
@@ -52,8 +58,8 @@ Every entity must additionally have an enwiki sitelink. Expected yield: roughly 
 
 - **User-Agent is mandatory and personal.** Wikimedia requires a reachable contact; the script sends `PsychillionSeeder/1.0 (<contact>)`, where the contact comes from `WIKIMEDIA_UA_CONTACT` in `.env.local` (gitignored). The script exits with an explicit message if it is unset. A fake `.local` address would violate the policy, and a hardcoded real address would sit in public git history forever.
 - One global **token bucket at 3 req/s** (~180/min, under the 200/min line), plus a ~350 ms pause between batches, plus `Retry-After` handling on 429.
-- Every SPARQL page and every pageview response is cached (`scripts/.cache/`), keyed by `title@window`. A crash at minute 30 costs nothing; a second run in the same month is near-instant.
-- The cache is **committed**, so a re-run is reproducible without hammering Wikimedia.
+- Every SPARQL page, entity response and pageview response is cached (`.cache/`), keyed by `title@window`. A crash at minute 30 costs nothing; a second run in the same month is near-instant.
+- The cache is **gitignored** (22 MB of derived JSON), so the compiled pool asset is the committed artifact and the unit of reproducibility. Re-seeding refetches; it does not change a published pool version.
 
 ### Validation — fail closed
 
@@ -72,7 +78,7 @@ Monthly, after the pageview month closes. Bump `poolVersion`, never mid-day, and
 
 ### Starter pool
 
-`--curated` mode runs the *same* pipeline against a committed list of ~250 QIDs and emits a genuine 15+ prompt pool in a few minutes. Tiers are never hand-assigned; the fallback is real data, just a smaller cohort.
+`--curated` runs the *same* pipeline — cohort, category gate, facets, pageviews — then keeps the **top 400 roster members by sitelink count** and emits a genuine 15+ prompt pool in about five minutes. Tiers are never hand-assigned; the fallback is real data, just a smaller cohort.
 
 ## Consequences
 

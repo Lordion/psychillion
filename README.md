@@ -64,7 +64,7 @@ flowchart LR
 1. **Cohort** — Wikidata occupations (psychologist + subclasses, psychoanalyst, psychotherapist), filtered by human-curated English Wikipedia categories. Occupation alone would include Ted Bundy and Monica Lewinsky.
 2. **Signals** — trailing twelve months of pageviews per article and a sitelink tie-break.
 3. **Prompts** — nationality, institution, field, award and century families, plus curated concepts and contributions.
-4. **Tiers** — each prompt's pool is sorted by pageviews and split by largest remainder.
+4. **Tiers** — generated pools are sorted by pageviews and split by largest remainder; the Filipino layer uses curated points, because pageviews would rank a taught concept like *kapwa* as obscure.
 
 The app never calls Wikidata or Wikimedia. It fetches one static file and plays.
 
